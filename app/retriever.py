@@ -26,6 +26,7 @@ class Retriever:
         self.store, self.client = store, client
         self._bm25: Optional[BM25] = None
         self._bm25_size = -1
+        self._query_vectors: dict = {}   # identical queries are embedded once
 
     def _keyword_index(self) -> BM25:
         if self._bm25 is None or self._bm25_size != len(self.store.chunks):
@@ -40,7 +41,9 @@ class Retriever:
         if not self.store.chunks:
             return []
 
-        cosine = self.store.cosine_scores(self.client.embed([query])[0])
+        if query not in self._query_vectors:
+            self._query_vectors[query] = self.client.embed([query])[0]
+        cosine = self.store.cosine_scores(self._query_vectors[query])
         bm25 = self._keyword_index().scores(query)
         semantic_ranked = top_ranked(cosine, config.CANDIDATES_PER_SEARCH)
         keyword_ranked = top_ranked(bm25, config.CANDIDATES_PER_SEARCH)
@@ -54,3 +57,21 @@ class Retriever:
 
         return [Candidate(index=i, cosine=float(cosine[i]), bm25=float(bm25[i]), fused=score)
                 for i, score in ranked[:top_n]]
+
+    def multi_search(self, queries: List[str], mode: str = "hybrid",
+                     top_n: int = config.RERANK_CANDIDATES) -> List[Candidate]:
+        """Search each query (main + sub-queries for comparisons) and fuse the result lists by rank,
+        so every side of a comparison gets candidates."""
+        queries = list(dict.fromkeys(q for q in queries if q))
+        if len(queries) == 1:
+            return self.search(queries[0], mode, top_n)
+        per_query = [self.search(q, mode, config.CANDIDATES_PER_SEARCH) for q in queries]
+        by_index = {}
+        for cands in per_query:
+            for c in cands:
+                best = by_index.get(c.index)
+                if best is None or c.cosine > best.cosine:
+                    by_index[c.index] = c
+        fused = rrf_fuse([[(c.index, c.fused) for c in cands] for cands in per_query])
+        return [Candidate(index=i, cosine=by_index[i].cosine, bm25=by_index[i].bm25, fused=score)
+                for i, score in fused[:top_n]]

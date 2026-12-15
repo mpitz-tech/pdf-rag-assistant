@@ -126,6 +126,7 @@ function traceHtml(t, cites) {
   if (t.policy && t.policy !== 'none') h += row('Policy', t.policy);
   if (t.standalone_question) h += row('Standalone question', esc(t.standalone_question));
   if (t.search_query) h += row('Search query', `<code>${esc(t.search_query)}</code>`);
+  if (t.sub_queries && t.sub_queries.length) h += row('Sub-queries', t.sub_queries.map(q => `<code>${esc(q)}</code>`).join('<br>'));
   if (t.gates && t.gates.best_similarity !== undefined) {
     const g = t.gates;
     h += row('Evidence gates',

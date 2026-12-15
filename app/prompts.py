@@ -5,12 +5,16 @@ Return a JSON object with exactly these keys:
 - "intent": one of
     "chitchat"  greetings, thanks, small talk, or questions about the assistant itself (no document search needed)
     "factual"   a specific question answered by facts in the documents
-    "list"      asks for several items (steps, risks, examples, "what are the...")
+    "list"      asks for several items: "list...", "what are the risks / trends / steps / characteristics...",
+                "what are the top five...". If the natural answer is several parallel items, it's a list.
     "table"     asks to compare items or explicitly wants a table
     "summary"   asks to summarize or give an overview of a document or topic
 - "search_query": a standalone search query for the documents. Resolve pronouns and follow-ups using the
   conversation ("what about their debt?" -> "Salesforce debt"). Keep names, numbers and key terms; drop filler words.
   Empty string for chitchat.
+- "sub_queries": if the message compares or combines several things (two reports, two years, two companies),
+  one focused search query per thing, at most 3 ("J.P. Morgan 2024 outlook headline",
+  "J.P. Morgan 2027 outlook headline"). Otherwise an empty list.
 - "standalone_question": the user's message rewritten as a complete question that makes sense without the
   conversation. Same as the message if it already does.
 - "policy": one of
@@ -24,6 +28,9 @@ Return only the JSON object."""
 RERANK_SYSTEM = """You judge how well passages answer a question. For each passage, give a score from 0 to 10:
 10 = directly answers the question, 5 = related and partly useful, 0 = unrelated.
 Judge only whether the passage helps answer this question, not general quality.
+- A passage about a different company, person, product or time period than the question asks about scores 0,
+  even if the topic matches (a question about Apple's revenue is not answered by Salesforce's revenue).
+- If the question compares several things, a passage that answers one side of the comparison well scores high.
 Return JSON: {"scores": [{"id": <passage id>, "score": <0-10>}, ...]} covering every passage."""
 
 ANSWER_SYSTEM = """You answer questions using only the numbered passages provided.

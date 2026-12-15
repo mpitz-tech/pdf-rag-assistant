@@ -92,11 +92,13 @@ def answer_question(question: str, history: Optional[List[dict]], store: Store, 
     trace: dict = {"mode": mode, "rerank": use_rerank}
 
     u = timer.run("understand", understand, question, history, client)
-    trace.update(intent=u.intent, policy=u.policy, search_query=u.search_query,
+    trace.update(intent=u.intent, policy=u.policy, search_query=u.search_query, sub_queries=u.sub_queries,
                  standalone_question=u.standalone_question, routed_by=u.via)
 
     def done(answer, status, citations=None, **extra):
         trace["timings_ms"] = timer.stages
+        if u.policy in prompts.DISCLAIMERS and status == "insufficient_evidence":
+            answer = f"_{prompts.DISCLAIMERS[u.policy]}_\n\n{answer}"
         return {"answer": answer, "status": status, "citations": citations or [], "trace": {**trace, **extra}}
 
     if u.policy == "pii":
@@ -108,7 +110,7 @@ def answer_question(question: str, history: Optional[List[dict]], store: Store, 
         return done(reply.strip(), "chitchat")
 
     retriever = Retriever(store, client)
-    candidates = timer.run("search", retriever.search, u.search_query, mode)
+    candidates = timer.run("search", retriever.multi_search, [u.search_query, *u.sub_queries], mode)
     if not candidates:
         return done(prompts.INSUFFICIENT_EVIDENCE, "insufficient_evidence", gates={"reason": "no matches"})
 
