@@ -11,6 +11,7 @@ import time
 from typing import List, Optional
 
 from app import config, prompts
+from app.evidence import check_answer
 from app.mistral_client import MistralClient
 from app.retriever import Candidate, Retriever
 from app.store import Store
@@ -54,10 +55,14 @@ def evidence_gates(top: List[Candidate]) -> dict:
             "relevance_ok": best_rerank >= config.MIN_RERANK_SCORE}
 
 
-def generate(question: str, intent: str, top: List[Candidate], store: Store, client: MistralClient) -> str:
-    passages = "\n\n".join(
+def format_passages(top: List[Candidate], store: Store) -> str:
+    return "\n\n".join(
         f"[{n}] ({store.chunks[c.index].doc_name}, page {store.chunks[c.index].page})\n{store.chunks[c.index].text}"
         for n, c in enumerate(top, 1))
+
+
+def generate(question: str, intent: str, top: List[Candidate], store: Store, client: MistralClient) -> str:
+    passages = format_passages(top, store)
     fmt = prompts.ANSWER_FORMATS.get(intent, prompts.ANSWER_FORMATS["factual"])
     return client.chat([{"role": "system", "content": prompts.ANSWER_SYSTEM},
                         {"role": "user", "content": f"Passages:\n{passages}\n\nQuestion: {question}\n\nFormat: {fmt}"}],
@@ -120,6 +125,16 @@ def answer_question(question: str, history: Optional[List[dict]], store: Store, 
     answer = timer.run("generate", generate, u.standalone_question, u.intent, top, store, client)
     if answer.startswith("INSUFFICIENT_EVIDENCE"):
         return done(prompts.INSUFFICIENT_EVIDENCE, "insufficient_evidence", model_declined=True)
+
+    check = timer.run("evidence_check", check_answer, answer, format_passages(top, store), client)
+    trace["evidence_check"] = {"checked": check["checked"], "unsupported": check["unsupported"],
+                               "action": config.EVIDENCE_ACTION}
+    answer = check["answer"]
+    if check["unsupported"] and config.EVIDENCE_ACTION == "remove":
+        n = len(check["unsupported"])
+        answer += f"\n\n_Removed {n} statement{'s' if n > 1 else ''} the sources didn't support._"
+    if not re.search(r"\[\d+\]", answer):
+        return done(prompts.INSUFFICIENT_EVIDENCE, "insufficient_evidence", all_claims_unsupported=True)
 
     if u.policy in prompts.DISCLAIMERS:
         answer = f"_{prompts.DISCLAIMERS[u.policy]}_\n\n{answer}"

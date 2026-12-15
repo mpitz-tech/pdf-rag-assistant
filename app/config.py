@@ -39,3 +39,7 @@ MIN_RERANK_SCORE = 5        # best re-ranker relevance (0-10)
 
 # Conversation memory used to rewrite follow-up questions
 HISTORY_TURNS = 3
+
+# Evidence check: what to do with answer sentences the passages don't support.
+# "remove" (strict: drop them and say so) or "flag" (keep them, marked as unsupported).
+EVIDENCE_ACTION = "remove"
