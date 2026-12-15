@@ -1,0 +1,40 @@
+"""Central settings. Every tunable number lives here so the README can point to one place."""
+
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+ROOT = Path(__file__).resolve().parent.parent
+load_dotenv(ROOT / ".env")
+
+MISTRAL_API_KEY = os.getenv("MISTRAL_API_KEY", "")
+MISTRAL_BASE_URL = "https://api.mistral.ai/v1"
+
+# Models: a small, fast model for the helper steps; the strongest available model writes the answer.
+EMBED_MODEL = "mistral-embed"
+FAST_MODEL = "mistral-small-latest"      # intent + rewrite, re-ranking, evidence check
+ANSWER_MODEL = "mistral-medium-latest"   # final answer
+OCR_MODEL = "mistral-ocr-latest"         # pages with no text layer
+
+# Storage (plain files, no vector database)
+INDEX_DIR = ROOT / "data" / "index"
+
+# Chunking
+CHUNK_WORDS = 300          # target words per chunk
+CHUNK_OVERLAP_WORDS = 50   # words repeated between neighbouring chunks
+MIN_CHUNK_WORDS = 20       # shorter leftovers are merged into the previous chunk on the same page
+SLIDE_MAX_WORDS = 120      # pages this short are treated as one chunk (slides, title pages)
+
+# Retrieval
+CANDIDATES_PER_SEARCH = 30  # how many results each search contributes before fusion
+RRF_K = 60                  # standard reciprocal rank fusion constant
+RERANK_CANDIDATES = 15      # fused results sent to the re-ranker
+TOP_K = 5                   # passages given to the answer model
+
+# Evidence gates ("insufficient evidence" if either fails). Placeholders until the eval sets them.
+MIN_SIMILARITY = 0.70       # best cosine similarity among the top passages
+MIN_RERANK_SCORE = 5        # best re-ranker relevance (0-10)
+
+# Conversation memory used to rewrite follow-up questions
+HISTORY_TURNS = 3

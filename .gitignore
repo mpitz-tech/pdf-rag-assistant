@@ -1,0 +1,13 @@
+# Secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Local data (index files and copyrighted demo PDFs are not committed)
+data/index/
+data/private/
+
+.DS_Store
