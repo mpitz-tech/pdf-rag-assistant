@@ -33,10 +33,12 @@ RRF_K = 60                  # standard reciprocal rank fusion constant
 RERANK_CANDIDATES = 15      # fused results sent to the re-ranker
 TOP_K = 5                   # passages given to the answer model
 
-# Evidence gates ("insufficient evidence" if either fails). Placeholders until the eval sets them.
+# Evidence gates ("insufficient evidence" if either fails). Set from the evaluation (eval/RESULTS.md):
+# similarity alone could not separate answerable from unanswerable questions, so it is a loose floor
+# and the re-ranker relevance is the main gate.
 # Overridable from the environment so the evaluation can sweep them.
-MIN_SIMILARITY = float(os.getenv("MIN_SIMILARITY", "0.70"))   # best cosine similarity among the top passages
-MIN_RERANK_SCORE = float(os.getenv("MIN_RERANK_SCORE", "5"))  # best re-ranker relevance (0-10)
+MIN_SIMILARITY = float(os.getenv("MIN_SIMILARITY", "0.60"))   # best cosine similarity among the top passages
+MIN_RERANK_SCORE = float(os.getenv("MIN_RERANK_SCORE", "7"))  # best re-ranker relevance (0-10)
 
 # Conversation memory used to rewrite follow-up questions
 HISTORY_TURNS = 3
