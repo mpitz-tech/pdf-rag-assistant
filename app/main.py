@@ -146,7 +146,7 @@ def query_stream(req: QueryRequest):
 @app.get("/health")
 def health():
     """Is the server configured? The UI uses this to warn about a missing API key before the first question."""
-    return {"api_key_configured": bool(config.MISTRAL_API_KEY),
+    return {"api_key_configured": bool(config.MISTRAL_API_KEY) and config.MISTRAL_API_KEY != "your-key-here",
             "documents": len(get_store().documents), "chunks": len(get_store().chunks)}
 
 

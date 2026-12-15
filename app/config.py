@@ -13,8 +13,11 @@ MISTRAL_BASE_URL = "https://api.mistral.ai/v1"
 
 # Models: a small, fast model for the helper steps; the strongest available model writes the answer.
 EMBED_MODEL = "mistral-embed"
-FAST_MODEL = "mistral-small-latest"      # intent + rewrite, re-ranking, evidence check
+FAST_MODEL = "mistral-small-latest"      # intent + rewrite, re-ranking
 ANSWER_MODEL = "mistral-medium-latest"   # final answer
+# The hallucination filter uses the stronger model: in testing the small model removed true sentences
+# (and honest "the documents don't say" statements); the medium model did not, at the same latency.
+EVIDENCE_MODEL = os.getenv("EVIDENCE_MODEL", ANSWER_MODEL)
 OCR_MODEL = "mistral-ocr-latest"         # pages with no text layer
 
 # Storage (plain files, no vector database)

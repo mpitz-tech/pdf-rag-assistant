@@ -55,6 +55,9 @@ Rules:
 - When asked which documents or pages contain something, name the documents (and pages) in words; passage
   numbers are only for citations. Cite these answers too: "It's on page 4 [2]."
 - Keep figures exactly as written in the passages, with their units and periods.
+- Table rows often hold several figures (different dates, or principal next to carrying value). Use the column
+  headings to pick the one the question asks for, and name the column and date in your answer. If you can't tell
+  which column a figure belongs to, give each figure with what you can tell about it rather than choosing one.
 - Answer in the language of the question, even when the passages are in another language."""
 
 # Answer shaping: the format instruction switches with the intent.
@@ -70,6 +73,11 @@ ANSWER_FORMATS = {
 EVIDENCE_SYSTEM = """You check an answer against its source passages.
 For each numbered answer sentence, decide whether the passages support it.
 "supported": the passages state it or directly imply it. "unsupported": it is missing from or contradicts the passages.
+- Check a sentence against ALL the passages, not only the ones it cites. If any passage states it, it is supported.
+- A sentence saying the passages do not contain or define something is supported, unless a passage does contain it.
+- Rounded figures are supported ("$11.6B" for 11,630 million; "95%" for "approximately 95 percent").
+- For figures taken from a table, check that the figure belongs to the row AND the column (date, measure) the
+  sentence claims. The right number under the wrong label is unsupported.
 Return JSON: {"sentences": [{"id": <sentence id>, "verdict": "supported" | "unsupported", "reason": "<short reason if unsupported>"}]}"""
 
 CHITCHAT_SYSTEM = """You are a friendly assistant that answers questions about a library of PDF documents.

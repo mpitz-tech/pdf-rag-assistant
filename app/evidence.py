@@ -67,7 +67,7 @@ def check_answer(answer: str, passages: str, client: MistralClient) -> dict:
     numbered = "\n".join(f"{i}. {u}" for i, u in enumerate(units, 1))
     data = client.chat_json([{"role": "system", "content": prompts.EVIDENCE_SYSTEM},
                              {"role": "user", "content": f"Passages:\n{passages}\n\nAnswer sentences:\n{numbered}"}],
-                            max_tokens=900)
+                            model=config.EVIDENCE_MODEL, max_tokens=900)
     flagged = []
     for item in data.get("sentences", []):
         try:
