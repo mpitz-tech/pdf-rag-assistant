@@ -12,7 +12,13 @@
      8,
      25
     ]
-   }
+   },
+   "answer_contains": [
+    "govern",
+    "map",
+    "measure",
+    "manage"
+   ]
   }
  },
  {
@@ -44,7 +50,10 @@
      2,
      3
     ]
-   }
+   },
+   "answer_contains": [
+    "DPR|Dense Passage"
+   ]
   }
  },
  {
@@ -73,7 +82,10 @@
     "Salesforce 10-Q Q3 FY27.pdf": [
      25
     ]
-   }
+   },
+   "answer_contains": [
+    "39[.,]295|39\\.3"
+   ]
   }
  },
  {
@@ -91,7 +103,10 @@
     "Salesforce Q3 FY27 Investor Deck.pdf": [
      5
     ]
-   }
+   },
+   "answer_contains": [
+    "25"
+   ]
   }
  },
  {
@@ -121,7 +136,10 @@
     "Salesforce Q3 FY27 Investor Deck.pdf": [
      5
     ]
-   }
+   },
+   "answer_contains": [
+    "4\\.14"
+   ]
   }
  },
  {
@@ -182,7 +200,10 @@
     "Word Outlook.pdf": [
      1
     ]
-   }
+   },
+   "answer_contains": [
+    "\\b10\\b|ten"
+   ]
   }
  },
  {
@@ -230,7 +251,11 @@
      12,
      13
     ]
-   }
+   },
+   "answer_contains": [
+    "Climate Action",
+    "Disruptive Technologies"
+   ]
   }
  },
  {
@@ -257,6 +282,9 @@
    "all_docs": [
     "Investment Outlook 2024.pdf",
     "JPM Investment Outlook 2027.pdf"
+   ],
+   "answer_contains": [
+    "bumpier"
    ]
   }
  },
@@ -409,7 +437,10 @@
      0,
      9
     ]
-   }
+   },
+   "answer_contains": [
+    "13\\s?%|13 percent|increase"
+   ]
   }
  },
  {
@@ -478,7 +509,10 @@
      4,
      5
     ]
-   }
+   },
+   "answer_contains": [
+    "2,034|2\\.03"
+   ]
   }
  },
  {
@@ -493,7 +527,10 @@
      4,
      38
     ]
-   }
+   },
+   "answer_contains": [
+    "95"
+   ]
   }
  },
  {
@@ -512,7 +549,10 @@
      9,
      22
     ]
-   }
+   },
+   "answer_contains": [
+    "33\\.6"
+   ]
   }
  },
  {
@@ -528,7 +568,10 @@
      26,
      47
     ]
-   }
+   },
+   "answer_contains": [
+    "voluntary"
+   ]
   }
  },
  {
@@ -547,7 +590,10 @@
     "Salesforce Q3 FY27 Investor Deck.pdf": [
      9
     ]
-   }
+   },
+   "answer_contains": [
+    "11[.,]6"
+   ]
   }
  },
  {
@@ -563,7 +609,10 @@
      34,
      38
     ]
-   }
+   },
+   "answer_contains": [
+    "page\\s+\\d+"
+   ]
   },
   "history": [
    {
@@ -622,7 +671,11 @@
      5
     ]
    },
-   "intent": "list"
+   "intent": "list",
+   "answer_contains": [
+    "situational",
+    "routine"
+   ]
   }
  },
  {
@@ -657,7 +710,10 @@
      2,
      29
     ]
-   }
+   },
+   "answer_contains": [
+    "184,500"
+   ]
   }
  },
  {
@@ -672,7 +728,10 @@
      2,
      29
     ]
-   }
+   },
+   "answer_contains": [
+    "1\\.45"
+   ]
   }
  },
  {
@@ -689,7 +748,10 @@
      33,
      34
     ]
-   }
+   },
+   "answer_contains": [
+    "50,000"
+   ]
   }
  },
  {
@@ -705,7 +767,10 @@
      26,
      27
     ]
-   }
+   },
+   "answer_contains": [
+    "6 feet"
+   ]
   }
  },
  {
@@ -719,7 +784,10 @@
     "OSHA Construction Industry Digest.pdf": [
      40
     ]
-   }
+   },
+   "answer_contains": [
+    "3 feet"
+   ]
   }
  },
  {
@@ -734,7 +802,10 @@
      4,
      7
     ]
-   }
+   },
+   "answer_contains": [
+    "8\\s?GB"
+   ]
   }
  },
  {
@@ -748,7 +819,11 @@
     "Raspberry Pi Product Guide.pdf": [
      5
     ]
-   }
+   },
+   "answer_contains": [
+    "16\\s?GB",
+    "256\\s?GB"
+   ]
   }
  }
 ]
