@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF RAG Assistant</title>
+<style>
+  :root { --bg:#f7f7f5; --panel:#fff; --ink:#1d1d1b; --muted:#6b6b66; --line:#e4e3de; --accent:#2f5bd3;
+          --ok:#1f7a4d; --warn:#a15c00; --bad:#b3261e; --chip:#eef2fc; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; color:var(--ink); background:var(--bg); }
+  .app { display:grid; grid-template-columns:300px 1fr; height:100vh; }
+  aside { border-right:1px solid var(--line); background:var(--panel); padding:20px; overflow-y:auto; }
+  aside h1 { font-size:17px; margin:0 0 4px; }
+  aside p.sub { color:var(--muted); font-size:13px; margin:0 0 18px; }
+  .upload { display:block; border:1.5px dashed var(--line); border-radius:10px; padding:14px; text-align:center; font-size:13px; color:var(--muted); cursor:pointer; }
+  .upload:hover { border-color:var(--accent); color:var(--accent); }
+  .upload input { display:none; }
+  .docs h2 { font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin:22px 0 8px; }
+  .doc { font-size:13px; padding:7px 0; border-bottom:1px solid var(--line); }
+  .doc .meta { color:var(--muted); font-size:12px; }
+  .status-line { font-size:12px; margin-top:8px; color:var(--muted); white-space:pre-line; }
+  main { display:flex; flex-direction:column; height:100vh; }
+  #chat { flex:1; overflow-y:auto; padding:28px max(24px, calc((100% - 820px)/2)); }
+  .msg { margin-bottom:22px; }
+  .msg.user .bubble { background:var(--accent); color:#fff; margin-left:auto; max-width:75%; border-radius:14px 14px 4px 14px; padding:10px 14px; width:fit-content; }
+  .msg.bot .bubble { background:var(--panel); border:1px solid var(--line); border-radius:4px 14px 14px 14px; padding:14px 16px; }
+  .badge { display:inline-block; font-size:11px; font-weight:600; padding:2px 8px; border-radius:99px; margin-bottom:8px; }
+  .b-answered { background:#e6f4ec; color:var(--ok); } .b-insufficient_evidence { background:#fdf1e2; color:var(--warn); }
+  .b-refused_pii { background:#fbe9e8; color:var(--bad); } .b-chitchat { background:#eee; color:var(--muted); }
+  .bubble table { border-collapse:collapse; margin:8px 0; font-size:13.5px; }
+  .bubble th, .bubble td { border:1px solid var(--line); padding:5px 8px; text-align:left; vertical-align:top; }
+  .bubble th { background:#f3f3f0; }
+  .bubble ul, .bubble ol { padding-left:22px; margin:6px 0; }
+  .bubble p { margin:6px 0; }
+  sup.cite { background:var(--chip); color:var(--accent); border-radius:4px; padding:0 4px; font-size:11px; cursor:help; margin-left:1px; }
+  .sources { margin-top:12px; border-top:1px solid var(--line); padding-top:8px; font-size:13px; }
+  .sources div { margin:4px 0; } .sources .snip { color:var(--muted); font-size:12px; }
+  details.trace { margin-top:10px; font-size:13px; }
+  details.trace summary { cursor:pointer; color:var(--accent); font-weight:600; }
+  .trace-grid { display:grid; grid-template-columns:150px 1fr; gap:4px 12px; margin:10px 0; }
+  .trace-grid .k { color:var(--muted); }
+  .pass { color:var(--ok); font-weight:600; } .fail { color:var(--bad); font-weight:600; }
+  .timing { display:flex; height:14px; border-radius:4px; overflow:hidden; margin:4px 0 2px; }
+  .timing span { display:block; height:100%; }
+  .legend { font-size:11.5px; color:var(--muted); }
+  table.cands { width:100%; border-collapse:collapse; font-size:12px; margin-top:6px; }
+  table.cands td, table.cands th { border-bottom:1px solid var(--line); padding:4px 6px; text-align:left; }
+  table.cands tr.used td { background:#f2f6ff; }
+  .flag { background:#fbe9e8; border-radius:6px; padding:6px 8px; margin:4px 0; font-size:12.5px; }
+  form { display:flex; gap:10px; padding:16px max(24px, calc((100% - 820px)/2)); border-top:1px solid var(--line); background:var(--panel); }
+  form input { flex:1; padding:12px 14px; border:1px solid var(--line); border-radius:10px; font-size:15px; }
+  form button { padding:0 18px; border:0; border-radius:10px; background:var(--accent); color:#fff; font-weight:600; cursor:pointer; }
+  form button:disabled { opacity:.5; }
+  .empty { color:var(--muted); text-align:center; margin-top:18vh; }
+  .empty b { color:var(--ink); }
+  .typing { color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <h1>PDF RAG Assistant</h1>
+    <p class="sub">Answers only from your PDFs, with page citations. Says "insufficient evidence" instead of guessing.</p>
+    <label class="upload">
+      <input type="file" id="files" accept="application/pdf" multiple>
+      <b>Upload PDFs</b><br>one or more files
+    </label>
+    <div class="status-line" id="uploadStatus"></div>
+    <div class="docs"><h2>Knowledge base</h2><div id="docList">Loading...</div></div>
+  </aside>
+  <main>
+    <div id="chat">
+      <div class="empty" id="empty"><b>Ask a question about your documents.</b><br>
+        Try: "What are the four functions of the NIST AI RMF core?" or "Compare BlackRock's and J.P. Morgan's 2027 rate views in a table"</div>
+    </div>
+    <form id="ask">
+      <input id="q" placeholder="Ask about your documents..." autocomplete="off">
+      <button id="send">Ask</button>
+    </form>
+  </main>
+</div>
+<script>
+const chat = document.getElementById('chat');
+const history = [];   // sent with each question so follow-ups work
+const STAGE_COLORS = {understand:'#8aa4e8', chitchat:'#bbb', search:'#6cc3a0', rerank:'#f0b35a', generate:'#2f5bd3', evidence_check:'#c779c9'};
+
+function esc(s) { return s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+// Small markdown renderer: paragraphs, bullet/numbered lists, tables, bold, italics, citations.
+function inline(s, cites) {
+  s = esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|\W)_(.+?)_(?=\W|$)/g, '$1<i>$2</i>');
+  return s.replace(/\[(\d+)\]/g, (m, n) => {
+    const c = cites.find(x => x.id == n);
+    return c ? `<sup class="cite" title="${esc(c.document)}, p.${c.page}">${n}</sup>` : m;
+  });
+}
+function renderMarkdown(md, cites) {
+  const lines = md.split('\n'); let html = '', i = 0;
+  while (i < lines.length) {
+    const line = lines[i].trim();
+    if (line.startsWith('|')) {
+      const rows = [];
+      while (i < lines.length && lines[i].trim().startsWith('|')) rows.push(lines[i++].trim());
+      const cells = r => r.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+      const body = rows.filter(r => !/^\|?[\s:|-]+\|?$/.test(r));
+      html += '<table>' + body.map((r, k) => '<tr>' + cells(r).map(c => k ? `<td>${inline(c, cites)}</td>` : `<th>${inline(c, cites)}</th>`).join('') + '</tr>').join('') + '</table>';
+      continue;
+    }
+    if (/^([-*]|\d+\.)\s/.test(line)) {
+      const ordered = /^\d+\./.test(line); const items = [];
+      while (i < lines.length && /^([-*]|\d+\.)\s/.test(lines[i].trim())) items.push(lines[i++].trim().replace(/^([-*]|\d+\.)\s/, ''));
+      html += (ordered ? '<ol>' : '<ul>') + items.map(t => `<li>${inline(t, cites)}</li>`).join('') + (ordered ? '</ol>' : '</ul>');
+      continue;
+    }
+    if (line) html += `<p>${inline(line, cites)}</p>`;
+    i++;
+  }
+  return html;
+}
+
+function traceHtml(t, cites) {
+  const row = (k, v) => `<div class="k">${k}</div><div>${v}</div>`;
+  let h = '<div class="trace-grid">';
+  h += row('Intent', `${t.intent} <span class="legend">(routed by ${t.routed_by})</span>`);
+  if (t.policy && t.policy !== 'none') h += row('Policy', t.policy);
+  if (t.standalone_question) h += row('Standalone question', esc(t.standalone_question));
+  if (t.search_query) h += row('Search query', `<code>${esc(t.search_query)}</code>`);
+  if (t.gates && t.gates.best_similarity !== undefined) {
+    const g = t.gates;
+    h += row('Evidence gates',
+      `similarity ${g.best_similarity} vs ${g.min_similarity} <span class="${g.similarity_ok?'pass':'fail'}">${g.similarity_ok?'pass':'fail'}</span> · ` +
+      `relevance ${g.best_relevance}/10 vs ${g.min_relevance} <span class="${g.relevance_ok?'pass':'fail'}">${g.relevance_ok?'pass':'fail'}</span>`);
+  }
+  if (t.evidence_check) {
+    const e = t.evidence_check;
+    h += row('Evidence check', `${e.checked} statements checked, ${e.unsupported.length} unsupported (${e.action})`);
+  }
+  const total = Object.values(t.timings_ms || {}).reduce((a, b) => a + b, 0);
+  if (total) {
+    h += row('Time', `${(total/1000).toFixed(1)}s<div class="timing">` +
+      Object.entries(t.timings_ms).map(([k, v]) => `<span title="${k} ${v}ms" style="width:${100*v/total}%;background:${STAGE_COLORS[k]||'#999'}"></span>`).join('') +
+      `</div><div class="legend">` + Object.entries(t.timings_ms).map(([k, v]) => `${k} ${v}ms`).join(' · ') + '</div>');
+  }
+  h += '</div>';
+  if (t.evidence_check && t.evidence_check.unsupported.length) {
+    h += t.evidence_check.unsupported.map(f => `<div class="flag"><b>Removed:</b> ${esc(f.sentence)}<br><span class="legend">${esc(f.reason)}</span></div>`).join('');
+  }
+  if (t.candidates) {
+    h += '<div class="legend">Passages after hybrid search and re-ranking (top 5 go to the answer model)</div><table class="cands"><tr><th>#</th><th>Document</th><th>Page</th><th>Similarity</th><th>BM25</th><th>Fused</th><th>Relevance</th></tr>';
+    t.candidates.forEach((c, k) => {
+      h += `<tr class="${k < 5 ? 'used' : ''}"><td>${k+1}</td><td>${esc(c.document)}</td><td>${c.page}</td><td>${c.similarity}</td><td>${c.bm25}</td><td>${c.fused}</td><td>${c.relevance ?? ''}</td></tr>`;
+    });
+    h += '</table>';
+  }
+  return h;
+}
+
+function addMessage(role, html) {
+  document.getElementById('empty')?.remove();
+  const div = document.createElement('div');
+  div.className = 'msg ' + role;
+  div.innerHTML = `<div class="bubble">${html}</div>`;
+  chat.appendChild(div); chat.scrollTop = chat.scrollHeight;
+  return div;
+}
+
+const LABELS = {answered:'Answered', insufficient_evidence:'Insufficient evidence', refused_pii:'Refused: personal data', chitchat:'No search needed'};
+
+document.getElementById('ask').addEventListener('submit', async e => {
+  e.preventDefault();
+  const input = document.getElementById('q'); const q = input.value.trim(); if (!q) return;
+  input.value = ''; document.getElementById('send').disabled = true;
+  addMessage('user', esc(q));
+  const pending = addMessage('bot', '<span class="typing">Searching the documents...</span>');
+  try {
+    const res = await fetch('/query', {method:'POST', headers:{'Content-Type':'application/json'},
+                                       body: JSON.stringify({question:q, history: history.slice(-6)})});
+    if (!res.ok) throw new Error(await res.text());
+    const r = await res.json();
+    let html = `<span class="badge b-${r.status}">${LABELS[r.status] || r.status}</span>` + renderMarkdown(r.answer, r.citations);
+    if (r.citations.length) html += '<div class="sources">' + r.citations.map(c =>
+      `<div><sup class="cite">${c.id}</sup> <b>${esc(c.document)}</b>, page ${c.page}<div class="snip">${esc(c.snippet)}</div></div>`).join('') + '</div>';
+    const openTrace = new URLSearchParams(location.search).has('trace') ? ' open' : '';
+    html += `<details class="trace"${openTrace}><summary>How I got this</summary>${traceHtml(r.trace, r.citations)}</details>`;
+    pending.querySelector('.bubble').innerHTML = html;
+    history.push({role:'user', content:q}, {role:'assistant', content:r.answer});
+  } catch (err) {
+    pending.querySelector('.bubble').innerHTML = `<span class="badge b-refused_pii">Error</span><p>${esc(String(err).slice(0, 300))}</p>`;
+  }
+  document.getElementById('send').disabled = false; input.focus();
+});
+
+async function loadDocs() {
+  const r = await (await fetch('/documents')).json();
+  document.getElementById('docList').innerHTML = r.documents.length ? r.documents.map(d =>
+    `<div class="doc">${esc(d.name)}<div class="meta">${d.pages} pages · ${d.chunks} chunks${d.ocr_pages.length ? ` · OCR on ${d.ocr_pages.length} pages` : ''}</div></div>`).join('')
+    : '<div class="meta">No documents yet. Upload a PDF to start.</div>';
+}
+
+document.getElementById('files').addEventListener('change', async e => {
+  const files = [...e.target.files]; if (!files.length) return;
+  const status = document.getElementById('uploadStatus');
+  status.textContent = `Ingesting ${files.length} file(s)... large files can take a minute.`;
+  const fd = new FormData(); files.forEach(f => fd.append('files', f));
+  try {
+    const r = await (await fetch('/ingest', {method:'POST', body:fd})).json();
+    status.textContent = r.files.map(f => `${f.name}: ${f.status}${f.reason ? ' (' + f.reason + ')' : f.chunks ? ' (' + f.chunks + ' chunks)' : ''}`).join('\n');
+  } catch (err) { status.textContent = 'Upload failed: ' + err; }
+  e.target.value = ''; loadDocs();
+});
+
+loadDocs();
+
+// Optional: /?q=... asks a question on load (handy for demo links).
+const preset = new URLSearchParams(location.search).get('q');
+if (preset) { document.getElementById('q').value = preset; document.getElementById('ask').requestSubmit(); }
+</script>
+</body>
+</html>

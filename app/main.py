@@ -1,9 +1,11 @@
 """FastAPI entry point: one endpoint to ingest PDFs, one to ask questions."""
 
 from functools import lru_cache
+from pathlib import Path
 from typing import List
 
 from fastapi import FastAPI, File, UploadFile
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
 from app.ingest import ingest_pdf
@@ -12,6 +14,7 @@ from app.mistral_client import MistralClient
 from app.store import Store
 
 app = FastAPI(title="PDF RAG Assistant")
+STATIC = Path(__file__).parent / "static"
 
 
 @lru_cache
@@ -57,3 +60,9 @@ def query(req: QueryRequest):
     """Answer a question from the ingested PDFs, with citations and a trace of every step."""
     history = [t.model_dump() for t in req.history]
     return answer_question(req.question, history, get_store(), get_client())
+
+
+@app.get("/", include_in_schema=False)
+def ui():
+    """The chat page. It uses the same /ingest, /query and /documents endpoints as any other client."""
+    return FileResponse(STATIC / "index.html")

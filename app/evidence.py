@@ -11,7 +11,9 @@ from typing import List
 from app import config, prompts
 from app.mistral_client import MistralClient
 
-_SENTENCE = re.compile(r"(?<=[.!?\]])\s+(?=[A-Z\"(])")
+# Sentence ends, but not after initials or common abbreviations ("J.P. Morgan", "U.S.", "e.g.").
+_SENTENCE = re.compile(r"(?<![A-Z]\.[A-Z]\.)(?<!\b[A-Z]\.)(?<!\bvs\.)(?<!\bInc\.)(?<!\bNo\.)(?<!e\.g\.)(?<!i\.e\.)"
+                       r"(?<=[.!?\]])\s+(?=[A-Z\"(])")
 
 
 def split_units(answer: str) -> List[str]:
@@ -28,6 +30,19 @@ def split_units(answer: str) -> List[str]:
         else:
             units.extend(s.strip() for s in _SENTENCE.split(stripped) if s.strip())
     return units
+
+
+def remove_units(answer: str, units: List[str]) -> str:
+    """Drop units; whole-line units (list items, table rows) take their line with them,
+    so a table or list never gets split by a leftover blank line."""
+    lines = []
+    for line in answer.split("\n"):
+        if line.strip() in units:
+            continue
+        for unit in units:
+            line = line.replace(unit, "")
+        lines.append(line.rstrip())
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
 
 
 def _is_table_header(unit: str, answer: str) -> bool:
@@ -58,7 +73,5 @@ def check_answer(answer: str, passages: str, client: MistralClient) -> dict:
 
     filtered = answer
     if config.EVIDENCE_ACTION == "remove":
-        for f in flagged:
-            filtered = filtered.replace(f["sentence"], "").strip()
-        filtered = re.sub(r"\n{3,}", "\n\n", filtered)
+        filtered = remove_units(answer, [f["sentence"] for f in flagged])
     return {"checked": len(units), "unsupported": flagged, "answer": filtered}
