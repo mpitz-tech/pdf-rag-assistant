@@ -40,6 +40,11 @@ TOP_K = 5                   # passages given to the answer model
 MIN_SIMILARITY = float(os.getenv("MIN_SIMILARITY", "0.60"))   # best cosine similarity among the top passages
 MIN_RERANK_SCORE = float(os.getenv("MIN_RERANK_SCORE", "7"))  # best re-ranker relevance (0-10)
 
+# Request limits
+MAX_QUESTION_CHARS = 2000
+MAX_HISTORY_CHARS = 20000
+MAX_UPLOAD_BYTES = 50_000_000   # per file
+
 # Conversation memory used to rewrite follow-up questions
 HISTORY_TURNS = 3
 

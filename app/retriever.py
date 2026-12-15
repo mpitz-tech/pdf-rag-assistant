@@ -25,13 +25,14 @@ class Retriever:
     def __init__(self, store: Store, client: MistralClient):
         self.store, self.client = store, client
         self._bm25: Optional[BM25] = None
-        self._bm25_size = -1
+        self._bm25_version = -1
         self._query_vectors: dict = {}   # identical queries are embedded once
 
     def _keyword_index(self) -> BM25:
-        if self._bm25 is None or self._bm25_size != len(self.store.chunks):
+        if self._bm25 is None or self._bm25_version != self.store.version:
             texts = [embedding_text(c.doc_name, c.text) for c in self.store.chunks]
-            self._bm25, self._bm25_size = BM25(texts), len(texts)
+            self._bm25, self._bm25_version = BM25(texts), self.store.version
+            self._query_vectors.clear()
         return self._bm25
 
     def search(self, query: str, mode: str = "hybrid",
@@ -75,3 +76,14 @@ class Retriever:
         fused = rrf_fuse([[(c.index, c.fused) for c in cands] for cands in per_query])
         return [Candidate(index=i, cosine=by_index[i].cosine, bm25=by_index[i].bm25, fused=score)
                 for i, score in fused[:top_n]]
+
+
+_retrievers: dict = {}
+
+
+def get_retriever(store: Store, client: MistralClient) -> Retriever:
+    """One retriever per store, so the keyword index is built once and reused until the store changes."""
+    key = id(store)
+    if key not in _retrievers:
+        _retrievers[key] = Retriever(store, client)
+    return _retrievers[key]

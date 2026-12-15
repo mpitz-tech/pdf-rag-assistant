@@ -8,23 +8,28 @@ Every step records what it did in `trace`, which the UI shows in its "How I got 
 
 import re
 import time
-from typing import List, Optional
+from typing import Callable, List, Optional
 
 from app import config, prompts
 from app.evidence import check_answer
 from app.mistral_client import MistralClient
 from app.policies import mask_pii
 from app.shaping import structure
-from app.retriever import Candidate, Retriever
+from app.retriever import Candidate, get_retriever
 from app.store import Store
 from app.understanding import understand
 
 
 class Timer:
-    def __init__(self):
+    """Times each stage and announces it as it starts (the UI shows this as live progress)."""
+
+    def __init__(self, on_stage: Optional[Callable[[str], None]] = None):
         self.stages = {}
+        self.on_stage = on_stage
 
     def run(self, name, fn, *args, **kwargs):
+        if self.on_stage:
+            self.on_stage(name)
         start = time.perf_counter()
         result = fn(*args, **kwargs)
         self.stages[name] = round((time.perf_counter() - start) * 1000)
@@ -98,8 +103,9 @@ def _candidate_trace(cands: List[Candidate], store: Store) -> List[dict]:
 
 
 def answer_question(question: str, history: Optional[List[dict]], store: Store, client: MistralClient,
-                    mode: str = "hybrid", use_rerank: bool = True) -> dict:
-    timer = Timer()
+                    mode: str = "hybrid", use_rerank: bool = True,
+                    on_stage: Optional[Callable[[str], None]] = None) -> dict:
+    timer = Timer(on_stage)
     trace: dict = {"mode": mode, "rerank": use_rerank}
 
     u = timer.run("understand", understand, question, history, client)
@@ -125,7 +131,7 @@ def answer_question(question: str, history: Optional[List[dict]], store: Store, 
                            {"role": "user", "content": question}], max_tokens=120)
         return done(reply.strip(), "chitchat")
 
-    retriever = Retriever(store, client)
+    retriever = get_retriever(store, client)
     candidates = timer.run("search", retriever.multi_search, [u.search_query, *u.sub_queries], mode)
     if not candidates:
         return done(prompts.INSUFFICIENT_EVIDENCE, "insufficient_evidence", gates={"reason": "no matches"})

@@ -55,6 +55,9 @@
   .empty { color:var(--muted); text-align:center; margin-top:18vh; }
   .empty b { color:var(--ink); }
   .typing { color:var(--muted); font-size:13px; }
+.doc { position: relative; padding-right: 22px; }
+.rm { position: absolute; right: 0; top: 0; border: 0; background: none; color: #999; font-size: 16px; cursor: pointer; line-height: 1; }
+.rm:hover { color: #c0392b; }
 </style>
 </head>
 <body>
@@ -75,7 +78,7 @@
         Try: "What are the four functions of the NIST AI RMF core?" or "Compare BlackRock's and J.P. Morgan's 2027 rate views in a table"</div>
     </div>
     <form id="ask">
-      <input id="q" placeholder="Ask about your documents..." autocomplete="off">
+      <input id="q" placeholder="Ask about your documents..." autocomplete="off" maxlength="2000">
       <button id="send">Ask</button>
     </form>
   </main>
@@ -176,10 +179,9 @@ document.getElementById('ask').addEventListener('submit', async e => {
   addMessage('user', esc(q));
   const pending = addMessage('bot', '<span class="typing">Searching the documents...</span>');
   try {
-    const res = await fetch('/query', {method:'POST', headers:{'Content-Type':'application/json'},
-                                       body: JSON.stringify({question:q, history: history.slice(-6)})});
-    if (!res.ok) throw new Error(await res.text());
-    const r = await res.json();
+    const r = await askStreaming(q, stage => {
+      pending.querySelector('.bubble').innerHTML = `<span class="typing">${STAGE_LABELS[stage] || 'Working'}...</span>`;
+    });
     let html = `<span class="badge b-${r.status}">${LABELS[r.status] || r.status}</span>` + renderMarkdown(r.answer, r.citations);
     if (r.citations.length) html += '<div class="sources">' + r.citations.map(c =>
       `<div><sup class="cite">${c.id}</sup> <b>${esc(c.document)}</b>, ${c.kind === 'overview' ? '<i>document overview (AI-generated)</i>' : 'page ' + c.page}<div class="snip">${esc(c.snippet)}</div></div>`).join('') + '</div>';
@@ -188,16 +190,51 @@ document.getElementById('ask').addEventListener('submit', async e => {
     pending.querySelector('.bubble').innerHTML = html;
     history.push({role:'user', content:q}, {role:'assistant', content:r.answer});
   } catch (err) {
-    pending.querySelector('.bubble').innerHTML = `<span class="badge b-refused_pii">Error</span><p>${esc(String(err).slice(0, 300))}</p>`;
+    pending.querySelector('.bubble').innerHTML = `<span class="badge b-refused_pii">Error</span><p>${esc(String(err.message || err).slice(0, 400))}</p>`;
   }
   document.getElementById('send').disabled = false; input.focus();
 });
 
+const STAGE_LABELS = {understand:'Understanding the question', search:'Searching the documents', rerank:'Ranking passages',
+  generate:'Writing the answer', evidence_check:'Checking the answer against the sources', chitchat:'Replying'};
+
+// Reads the newline-delimited JSON stream from /query/stream: stage events, then the result.
+async function askStreaming(question, onStage) {
+  const res = await fetch('/query/stream', {method:'POST', headers:{'Content-Type':'application/json'},
+                                            body: JSON.stringify({question, history: history.slice(-6)})});
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    const detail = Array.isArray(body.detail) ? body.detail.map(d => d.msg).join('; ') : body.detail;
+    throw new Error(detail || `Request failed (${res.status})`);
+  }
+  const reader = res.body.getReader(); const decoder = new TextDecoder(); let buffer = '';
+  while (true) {
+    const {value, done} = await reader.read();
+    buffer += decoder.decode(value || new Uint8Array(), {stream: !done});
+    const lines = buffer.split('\n'); buffer = lines.pop();
+    for (const line of lines) {
+      if (!line.trim()) continue;
+      const event = JSON.parse(line);
+      if (event.stage) onStage(event.stage);
+      if (event.error) throw new Error(event.error);
+      if (event.result) return event.result;
+    }
+    if (done) throw new Error('The server closed the connection before answering.');
+  }
+}
+
+async function removeDoc(id, name) {
+  if (!confirm(`Remove "${name}" from the library?`)) return;
+  await fetch('/documents/' + id, {method:'DELETE'});
+  loadDocs();
+}
+
 async function loadDocs() {
   const r = await (await fetch('/documents')).json();
   document.getElementById('docList').innerHTML = r.documents.length ? r.documents.map(d =>
-    `<div class="doc">${esc(d.name)}<div class="meta">${d.pages} pages · ${d.chunks} chunks${d.ocr_pages.length ? ` · OCR on ${d.ocr_pages.length} pages` : ''}</div></div>`).join('')
+    `<div class="doc"><button class="rm" title="Remove this document" data-id="${esc(d.doc_id)}" data-name="${esc(d.name)}">×</button>${esc(d.name)}<div class="meta">${d.pages} pages · ${d.chunks} chunks${d.ocr_pages.length ? ` · OCR on ${d.ocr_pages.length} pages` : ''}</div></div>`).join('')
     : '<div class="meta">No documents yet. Upload a PDF to start.</div>';
+  document.querySelectorAll('.rm').forEach(b => b.onclick = () => removeDoc(b.dataset.id, b.dataset.name));
 }
 
 document.getElementById('files').addEventListener('change', async e => {
@@ -206,13 +243,19 @@ document.getElementById('files').addEventListener('change', async e => {
   status.textContent = `Ingesting ${files.length} file(s)... large files can take a minute.`;
   const fd = new FormData(); files.forEach(f => fd.append('files', f));
   try {
-    const r = await (await fetch('/ingest', {method:'POST', body:fd})).json();
+    const res = await fetch('/ingest', {method:'POST', body:fd});
+    const r = await res.json();
+    if (!res.ok) throw new Error(r.detail || `Upload failed (${res.status})`);
     status.textContent = r.files.map(f => `${f.name}: ${f.status}${f.reason ? ' (' + f.reason + ')' : f.chunks ? ' (' + f.chunks + ' chunks)' : ''}`).join('\n');
   } catch (err) { status.textContent = 'Upload failed: ' + err; }
   e.target.value = ''; loadDocs();
 });
 
 loadDocs();
+fetch('/health').then(r => r.json()).then(h => {
+  if (!h.api_key_configured) document.getElementById('uploadStatus').textContent =
+    'No Mistral API key found. Copy .env.example to .env, add your key, and restart the server.';
+});
 
 // Optional: /?q=... asks a question on load (handy for demo links).
 const preset = new URLSearchParams(location.search).get('q');
