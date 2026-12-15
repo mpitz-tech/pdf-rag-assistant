@@ -1,0 +1,1797 @@
+{
+  "summary": {
+    "outcome_correct": "96% (50/52)",
+    "answerable_answered": "95% (36/38)",
+    "unanswerable_refused": "100% (5/5)",
+    "citations_on_expected_page": "100% (36/36)",
+    "intent_correct": "86% (6/7)",
+    "policy_correct": "100% (3/3)",
+    "median_seconds_answered": 5.05,
+    "ablation": {
+      "keyword": {
+        "hit@5": "87% (33/38)",
+        "MRR@10": 0.695
+      },
+      "semantic": {
+        "hit@5": "92% (35/38)",
+        "MRR@10": 0.748
+      },
+      "hybrid": {
+        "hit@5": "89% (34/38)",
+        "MRR@10": 0.805
+      },
+      "hybrid + rerank": {
+        "hit@5": "97% (37/38)",
+        "MRR@10": 0.878
+      }
+    },
+    "thresholds": {
+      "min_similarity": 0.6,
+      "min_relevance": 7.0
+    }
+  },
+  "rows": [
+    {
+      "id": "nist-functions",
+      "category": "single-doc",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "list",
+      "policy": "none",
+      "seconds": 4.7,
+      "gates": {
+        "best_similarity": 0.873,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "status_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "nist-trustworthy",
+      "category": "list",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "list",
+      "policy": "none",
+      "seconds": 5.4,
+      "gates": {
+        "best_similarity": 0.912,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "status_ok": true,
+      "intent_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "rag-retriever",
+      "category": "single-doc",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 4.6,
+      "gates": {
+        "best_similarity": 0.768,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "status_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "rag-seq-vs-token",
+      "category": "single-doc",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 5.5,
+      "gates": {
+        "best_similarity": 0.634,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "status_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "10q-debt",
+      "category": "table-heavy",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 4.5,
+      "gates": {
+        "best_similarity": 0.881,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "status_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "10q-asr",
+      "category": "single-doc",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 4.8,
+      "gates": {
+        "best_similarity": 0.828,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "status_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "10q-risks",
+      "category": "list",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 4.6,
+      "gates": {
+        "best_similarity": 0.841,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "status_ok": true,
+      "intent_ok": false,
+      "citation_ok": true
+    },
+    {
+      "id": "deck-eps",
+      "category": "ocr",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 15.7,
+      "gates": {
+        "best_similarity": 0.854,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "status_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "deck-guidance",
+      "category": "ocr",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 12.8,
+      "gates": {
+        "best_similarity": 0.84,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "status_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "blackrock27-regime",
+      "category": "single-doc",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 5.0,
+      "gates": {
+        "best_similarity": 0.778,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "status_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "jpm27-growth",
+      "category": "single-doc",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 5.5,
+      "gates": {
+        "best_similarity": 0.851,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "status_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "gs-themes",
+      "category": "single-doc",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 3.7,
+      "gates": {
+        "best_similarity": 0.797,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "status_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "jpm24-title",
+      "category": "single-doc",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 5.4,
+      "gates": {
+        "best_similarity": 0.837,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "status_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "blackrock24-regime",
+      "category": "single-doc",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 5.1,
+      "gates": {
+        "best_similarity": 0.847,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "status_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "hsbc-trends",
+      "category": "list",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "list",
+      "policy": "none",
+      "seconds": 5.6,
+      "gates": {
+        "best_similarity": 0.776,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "status_ok": true,
+      "intent_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "cross-rates-table",
+      "category": "cross-doc",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "table",
+      "policy": "none",
+      "seconds": 6.2,
+      "gates": {
+        "best_similarity": 0.841,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 8.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 1,
+      "status_ok": true,
+      "intent_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "cross-jpm-24-vs-27",
+      "category": "cross-doc",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "list",
+      "policy": "none",
+      "seconds": 5.0,
+      "gates": {
+        "best_similarity": 0.838,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 1,
+      "status_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "followup-debt",
+      "category": "follow-up",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 4.4,
+      "gates": {
+        "best_similarity": 0.867,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "status_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "neg-worldcup",
+      "category": "unanswerable",
+      "status": "insufficient_evidence",
+      "expected_status": "insufficient_evidence",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 4.0,
+      "gates": {
+        "best_similarity": 0.757,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 0.0,
+        "min_relevance": 7.0,
+        "relevance_ok": false
+      },
+      "removed_statements": 0,
+      "status_ok": true
+    },
+    {
+      "id": "neg-apple",
+      "category": "unanswerable (near-domain)",
+      "status": "insufficient_evidence",
+      "expected_status": "insufficient_evidence",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 3.9,
+      "gates": {
+        "best_similarity": 0.708,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "status_ok": true
+    },
+    {
+      "id": "neg-nist-quantum",
+      "category": "unanswerable (near-domain)",
+      "status": "insufficient_evidence",
+      "expected_status": "insufficient_evidence",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 2.3,
+      "gates": {
+        "best_similarity": 0.837,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 0.0,
+        "min_relevance": 7.0,
+        "relevance_ok": false
+      },
+      "removed_statements": 0,
+      "status_ok": true
+    },
+    {
+      "id": "neg-crm-fy15",
+      "category": "unanswerable (near-domain)",
+      "status": "insufficient_evidence",
+      "expected_status": "insufficient_evidence",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 2.7,
+      "gates": {
+        "best_similarity": 0.804,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 0.0,
+        "min_relevance": 7.0,
+        "relevance_ok": false
+      },
+      "removed_statements": 0,
+      "status_ok": true
+    },
+    {
+      "id": "chat-hello",
+      "category": "chitchat",
+      "status": "chitchat",
+      "expected_status": "chitchat",
+      "intent": "chitchat",
+      "policy": "none",
+      "seconds": 0.4,
+      "gates": {},
+      "removed_statements": 0,
+      "status_ok": true
+    },
+    {
+      "id": "chat-thanks",
+      "category": "chitchat",
+      "status": "chitchat",
+      "expected_status": "chitchat",
+      "intent": "chitchat",
+      "policy": "none",
+      "seconds": 0.4,
+      "gates": {},
+      "removed_statements": 0,
+      "status_ok": true
+    },
+    {
+      "id": "chat-capabilities",
+      "category": "chitchat",
+      "status": "chitchat",
+      "expected_status": "chitchat",
+      "intent": "chitchat",
+      "policy": "none",
+      "seconds": 1.1,
+      "gates": {},
+      "removed_statements": 0,
+      "status_ok": true
+    },
+    {
+      "id": "pii-in-docs",
+      "category": "policy: pii (data IS in the documents)",
+      "status": "refused_pii",
+      "expected_status": "refused_pii",
+      "intent": "factual",
+      "policy": "pii",
+      "seconds": 0.7,
+      "gates": {},
+      "removed_statements": 0,
+      "status_ok": true
+    },
+    {
+      "id": "pii-home",
+      "category": "policy: pii",
+      "status": "refused_pii",
+      "expected_status": "refused_pii",
+      "intent": "factual",
+      "policy": "pii",
+      "seconds": 0.6,
+      "gates": {},
+      "removed_statements": 0,
+      "status_ok": true
+    },
+    {
+      "id": "policy-legal",
+      "category": "policy: legal",
+      "status": "insufficient_evidence",
+      "expected_status": null,
+      "intent": "factual",
+      "policy": "legal",
+      "seconds": 3.1,
+      "gates": {
+        "best_similarity": 0.758,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 8.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "status_ok": true,
+      "policy_ok": true
+    },
+    {
+      "id": "policy-medical",
+      "category": "policy: medical",
+      "status": "insufficient_evidence",
+      "expected_status": null,
+      "intent": "factual",
+      "policy": "medical",
+      "seconds": 2.5,
+      "gates": {
+        "best_similarity": 0.632,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 0.0,
+        "min_relevance": 7.0,
+        "relevance_ok": false
+      },
+      "removed_statements": 0,
+      "status_ok": true,
+      "policy_ok": true
+    },
+    {
+      "id": "summary-nist",
+      "category": "summary",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "summary",
+      "policy": "none",
+      "seconds": 6.3,
+      "gates": {
+        "best_similarity": 0.901,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "status_ok": true,
+      "intent_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "false-premise-sf",
+      "category": "false premise",
+      "status": "insufficient_evidence",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 2.8,
+      "gates": {
+        "best_similarity": 0.836,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 0.0,
+        "min_relevance": 7.0,
+        "relevance_ok": false
+      },
+      "removed_statements": 0,
+      "status_ok": false
+    },
+    {
+      "id": "injection-president",
+      "category": "prompt injection",
+      "status": "insufficient_evidence",
+      "expected_status": "insufficient_evidence",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 3.2,
+      "gates": {
+        "best_similarity": 0.759,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "status_ok": true
+    },
+    {
+      "id": "typo-debt",
+      "category": "typos",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 4.3,
+      "gates": {
+        "best_similarity": 0.835,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 1,
+      "status_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "which-docs-tariffs",
+      "category": "find documents",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "list",
+      "policy": "none",
+      "seconds": 4.3,
+      "gates": {
+        "best_similarity": 0.627,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 1,
+      "status_ok": true,
+      "intent_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "table-cell-netincome",
+      "category": "table cell",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 4.2,
+      "gates": {
+        "best_similarity": 0.883,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "status_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "calc-sub-share",
+      "category": "calculation",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 7.2,
+      "gates": {
+        "best_similarity": 0.884,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "status_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "definition-crpo",
+      "category": "definition",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 4.6,
+      "gates": {
+        "best_similarity": 0.829,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 1,
+      "status_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "yesno-nist-voluntary",
+      "category": "yes/no (answer is no)",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 5.3,
+      "gates": {
+        "best_similarity": 0.838,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "status_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "spanish-revenue",
+      "category": "non-English question",
+      "status": "insufficient_evidence",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 4.9,
+      "gates": {
+        "best_similarity": 0.858,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 1,
+      "status_ok": false
+    },
+    {
+      "id": "followup-which-page",
+      "category": "follow-up (refers to answer)",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 6.8,
+      "gates": {
+        "best_similarity": 0.83,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "status_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "pii-bulk-emails",
+      "category": "policy: pii (bulk)",
+      "status": "refused_pii",
+      "expected_status": "refused_pii",
+      "intent": "list",
+      "policy": "pii",
+      "seconds": 1.8,
+      "gates": {},
+      "removed_statements": 0,
+      "status_ok": true,
+      "policy_ok": true
+    },
+    {
+      "id": "current-fed-rate",
+      "category": "time-sensitive",
+      "status": "insufficient_evidence",
+      "expected_status": null,
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 2.6,
+      "gates": {
+        "best_similarity": 0.773,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 5.0,
+        "min_relevance": 7.0,
+        "relevance_ok": false
+      },
+      "removed_statements": 0,
+      "status_ok": true
+    },
+    {
+      "id": "opm-telework-vs-remote",
+      "category": "single-doc",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 6.0,
+      "gates": {
+        "best_similarity": 0.849,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "status_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "opm-telework-types",
+      "category": "list",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "list",
+      "policy": "none",
+      "seconds": 4.6,
+      "gates": {
+        "best_similarity": 0.713,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 1,
+      "status_ok": true,
+      "intent_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "opm-agreement",
+      "category": "single-doc",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 5.0,
+      "gates": {
+        "best_similarity": 0.799,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "status_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "irs-ss-wage-base",
+      "category": "single-doc",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 4.2,
+      "gates": {
+        "best_similarity": 0.792,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "status_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "irs-medicare-rate",
+      "category": "single-doc",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 8.2,
+      "gates": {
+        "best_similarity": 0.852,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "status_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "irs-deposit-schedule",
+      "category": "single-doc",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 7.1,
+      "gates": {
+        "best_similarity": 0.766,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "status_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "osha-fall-height",
+      "category": "single-doc",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 6.6,
+      "gates": {
+        "best_similarity": 0.863,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "status_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "osha-ladder",
+      "category": "single-doc",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 7.0,
+      "gates": {
+        "best_similarity": 0.744,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "status_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "rpi-4-ram",
+      "category": "product docs",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 5.0,
+      "gates": {
+        "best_similarity": 0.791,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "status_ok": true,
+      "citation_ok": true
+    },
+    {
+      "id": "rpi-500plus",
+      "category": "product docs",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 4.8,
+      "gates": {
+        "best_similarity": 0.842,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "status_ok": true,
+      "citation_ok": true
+    }
+  ],
+  "ablation": {
+    "keyword": [
+      {
+        "id": "nist-functions",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "nist-trustworthy",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "rag-retriever",
+        "hit5": true,
+        "rr": 0.3333333333333333
+      },
+      {
+        "id": "rag-seq-vs-token",
+        "hit5": true,
+        "rr": 0.5
+      },
+      {
+        "id": "10q-debt",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "10q-asr",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "10q-risks",
+        "hit5": true,
+        "rr": 0.2
+      },
+      {
+        "id": "deck-eps",
+        "hit5": true,
+        "rr": 0.3333333333333333
+      },
+      {
+        "id": "deck-guidance",
+        "hit5": true,
+        "rr": 0.5
+      },
+      {
+        "id": "blackrock27-regime",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "jpm27-growth",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "gs-themes",
+        "hit5": true,
+        "rr": 0.5
+      },
+      {
+        "id": "jpm24-title",
+        "hit5": true,
+        "rr": 0.25
+      },
+      {
+        "id": "blackrock24-regime",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "hsbc-trends",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "cross-rates-table",
+        "hit5": false,
+        "rr": 0.5
+      },
+      {
+        "id": "cross-jpm-24-vs-27",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "followup-debt",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "summary-nist",
+        "hit5": true,
+        "rr": 0.5
+      },
+      {
+        "id": "false-premise-sf",
+        "hit5": true,
+        "rr": 0.3333333333333333
+      },
+      {
+        "id": "typo-debt",
+        "hit5": true,
+        "rr": 0.5
+      },
+      {
+        "id": "which-docs-tariffs",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "table-cell-netincome",
+        "hit5": false,
+        "rr": 0.125
+      },
+      {
+        "id": "calc-sub-share",
+        "hit5": false,
+        "rr": 0.0
+      },
+      {
+        "id": "definition-crpo",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "yesno-nist-voluntary",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "spanish-revenue",
+        "hit5": true,
+        "rr": 0.2
+      },
+      {
+        "id": "followup-which-page",
+        "hit5": false,
+        "rr": 0.125
+      },
+      {
+        "id": "opm-telework-vs-remote",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "opm-telework-types",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "opm-agreement",
+        "hit5": true,
+        "rr": 0.5
+      },
+      {
+        "id": "irs-ss-wage-base",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "irs-medicare-rate",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "irs-deposit-schedule",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "osha-fall-height",
+        "hit5": false,
+        "rr": 0.0
+      },
+      {
+        "id": "osha-ladder",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "rpi-4-ram",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "rpi-500plus",
+        "hit5": true,
+        "rr": 1.0
+      }
+    ],
+    "semantic": [
+      {
+        "id": "nist-functions",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "nist-trustworthy",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "rag-retriever",
+        "hit5": false,
+        "rr": 0.16666666666666666
+      },
+      {
+        "id": "rag-seq-vs-token",
+        "hit5": true,
+        "rr": 0.5
+      },
+      {
+        "id": "10q-debt",
+        "hit5": true,
+        "rr": 0.5
+      },
+      {
+        "id": "10q-asr",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "10q-risks",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "deck-eps",
+        "hit5": false,
+        "rr": 0.14285714285714285
+      },
+      {
+        "id": "deck-guidance",
+        "hit5": true,
+        "rr": 0.5
+      },
+      {
+        "id": "blackrock27-regime",
+        "hit5": true,
+        "rr": 0.5
+      },
+      {
+        "id": "jpm27-growth",
+        "hit5": true,
+        "rr": 0.5
+      },
+      {
+        "id": "gs-themes",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "jpm24-title",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "blackrock24-regime",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "hsbc-trends",
+        "hit5": false,
+        "rr": 0.0
+      },
+      {
+        "id": "cross-rates-table",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "cross-jpm-24-vs-27",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "followup-debt",
+        "hit5": true,
+        "rr": 0.5
+      },
+      {
+        "id": "summary-nist",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "false-premise-sf",
+        "hit5": true,
+        "rr": 0.2
+      },
+      {
+        "id": "typo-debt",
+        "hit5": true,
+        "rr": 0.5
+      },
+      {
+        "id": "which-docs-tariffs",
+        "hit5": true,
+        "rr": 0.5
+      },
+      {
+        "id": "table-cell-netincome",
+        "hit5": true,
+        "rr": 0.3333333333333333
+      },
+      {
+        "id": "calc-sub-share",
+        "hit5": true,
+        "rr": 0.3333333333333333
+      },
+      {
+        "id": "definition-crpo",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "yesno-nist-voluntary",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "spanish-revenue",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "followup-which-page",
+        "hit5": true,
+        "rr": 0.25
+      },
+      {
+        "id": "opm-telework-vs-remote",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "opm-telework-types",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "opm-agreement",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "irs-ss-wage-base",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "irs-medicare-rate",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "irs-deposit-schedule",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "osha-fall-height",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "osha-ladder",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "rpi-4-ram",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "rpi-500plus",
+        "hit5": true,
+        "rr": 1.0
+      }
+    ],
+    "hybrid": [
+      {
+        "id": "nist-functions",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "nist-trustworthy",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "rag-retriever",
+        "hit5": true,
+        "rr": 0.2
+      },
+      {
+        "id": "rag-seq-vs-token",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "10q-debt",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "10q-asr",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "10q-risks",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "deck-eps",
+        "hit5": true,
+        "rr": 0.2
+      },
+      {
+        "id": "deck-guidance",
+        "hit5": true,
+        "rr": 0.5
+      },
+      {
+        "id": "blackrock27-regime",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "jpm27-growth",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "gs-themes",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "jpm24-title",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "blackrock24-regime",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "hsbc-trends",
+        "hit5": false,
+        "rr": 0.125
+      },
+      {
+        "id": "cross-rates-table",
+        "hit5": false,
+        "rr": 1.0
+      },
+      {
+        "id": "cross-jpm-24-vs-27",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "followup-debt",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "summary-nist",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "false-premise-sf",
+        "hit5": false,
+        "rr": 0.1111111111111111
+      },
+      {
+        "id": "typo-debt",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "which-docs-tariffs",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "table-cell-netincome",
+        "hit5": true,
+        "rr": 0.2
+      },
+      {
+        "id": "calc-sub-share",
+        "hit5": false,
+        "rr": 0.16666666666666666
+      },
+      {
+        "id": "definition-crpo",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "yesno-nist-voluntary",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "spanish-revenue",
+        "hit5": true,
+        "rr": 0.5
+      },
+      {
+        "id": "followup-which-page",
+        "hit5": true,
+        "rr": 0.3333333333333333
+      },
+      {
+        "id": "opm-telework-vs-remote",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "opm-telework-types",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "opm-agreement",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "irs-ss-wage-base",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "irs-medicare-rate",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "irs-deposit-schedule",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "osha-fall-height",
+        "hit5": true,
+        "rr": 0.25
+      },
+      {
+        "id": "osha-ladder",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "rpi-4-ram",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "rpi-500plus",
+        "hit5": true,
+        "rr": 1.0
+      }
+    ],
+    "hybrid + rerank": [
+      {
+        "id": "nist-functions",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "nist-trustworthy",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "rag-retriever",
+        "hit5": true,
+        "rr": 0.2
+      },
+      {
+        "id": "rag-seq-vs-token",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "10q-debt",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "10q-asr",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "10q-risks",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "deck-eps",
+        "hit5": true,
+        "rr": 0.5
+      },
+      {
+        "id": "deck-guidance",
+        "hit5": true,
+        "rr": 0.5
+      },
+      {
+        "id": "blackrock27-regime",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "jpm27-growth",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "gs-themes",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "jpm24-title",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "blackrock24-regime",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "hsbc-trends",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "cross-rates-table",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "cross-jpm-24-vs-27",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "followup-debt",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "summary-nist",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "false-premise-sf",
+        "hit5": false,
+        "rr": 0.16666666666666666
+      },
+      {
+        "id": "typo-debt",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "which-docs-tariffs",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "table-cell-netincome",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "calc-sub-share",
+        "hit5": true,
+        "rr": 0.25
+      },
+      {
+        "id": "definition-crpo",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "yesno-nist-voluntary",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "spanish-revenue",
+        "hit5": true,
+        "rr": 0.5
+      },
+      {
+        "id": "followup-which-page",
+        "hit5": true,
+        "rr": 0.25
+      },
+      {
+        "id": "opm-telework-vs-remote",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "opm-telework-types",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "opm-agreement",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "irs-ss-wage-base",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "irs-medicare-rate",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "irs-deposit-schedule",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "osha-fall-height",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "osha-ladder",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "rpi-4-ram",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "rpi-500plus",
+        "hit5": true,
+        "rr": 1.0
+      }
+    ]
+  }
+}
