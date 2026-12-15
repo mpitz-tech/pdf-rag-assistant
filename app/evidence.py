@@ -53,8 +53,14 @@ def _is_table_header(unit: str, answer: str) -> bool:
     return i + 1 < len(lines) and re.fullmatch(r"\|?[\s:|-]+\|?", lines[i + 1] or "x") is not None
 
 
+def is_lead_in(unit: str) -> bool:
+    """An introductory line such as "The two types of telework are:". It makes no claim of its own
+    (the items after it carry the facts and the citations), so it is not sent to the checker."""
+    return unit.rstrip().endswith(":") and not re.search(r"\[\d+\]", unit)
+
+
 def check_answer(answer: str, passages: str, client: MistralClient) -> dict:
-    units = [u for u in split_units(answer) if not _is_table_header(u, answer)]
+    units = [u for u in split_units(answer) if not _is_table_header(u, answer) and not is_lead_in(u)]
     if not units:
         return {"checked": 0, "unsupported": [], "answer": answer}
 

@@ -1,4 +1,4 @@
-from app.evidence import remove_units, split_units
+from app.evidence import is_lead_in, remove_units, split_units
 
 
 def test_prose_is_split_into_sentences():
@@ -21,3 +21,9 @@ def test_initials_do_not_end_a_sentence():
 def test_removing_a_table_row_keeps_the_table_whole():
     answer = "| A | B |\n|---|---|\n| keep [1] | x |\n| drop [2] | y |\n| keep2 [1] | z |"
     assert remove_units(answer, ["| drop [2] | y |"]) == "| A | B |\n|---|---|\n| keep [1] | x |\n| keep2 [1] | z |"
+
+
+def test_list_lead_in_is_not_treated_as_a_claim():
+    assert is_lead_in("The two types of telework are:")
+    assert not is_lead_in("Telework has two types: situational and routine [1].")
+    assert not is_lead_in("- situational (unscheduled) [1]")

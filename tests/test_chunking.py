@@ -47,3 +47,9 @@ def test_boilerplate_repeated_on_most_pages_is_removed():
 
 def test_hyphenated_line_breaks_are_rejoined():
     assert _clean("infor-\nmation retrieval") == "information retrieval"
+
+
+def test_table_of_contents_dot_leaders_are_collapsed():
+    assert _clean("Telework Agreement ............................ 8") == "Telework Agreement 8"
+    assert _clean("Training . . . . . . . . 10") == "Training 10"
+    assert _clean("Rates rose... then fell. U.S. growth was 2.5%.") == "Rates rose... then fell. U.S. growth was 2.5%."

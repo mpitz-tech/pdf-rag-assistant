@@ -47,6 +47,7 @@ def _page_has_image(page) -> bool:
 def _clean(text: str) -> str:
     text = text.replace("​", "").replace("­", "")
     text = re.sub(r"(\w)-\n(\w)", r"\1\2", text)            # de-hyphenate line breaks
+    text = re.sub(r"(?:\.[ \t]?){4,}", " ", text)           # dot leaders in tables of contents
     text = re.sub(r"[ \t]+", " ", text)
     text = re.sub(r"\n{3,}", "\n\n", text)
     return text.strip()
