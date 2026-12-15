@@ -13,6 +13,8 @@ from typing import List, Optional
 from app import config, prompts
 from app.evidence import check_answer
 from app.mistral_client import MistralClient
+from app.policies import mask_pii
+from app.shaping import structure
 from app.retriever import Candidate, Retriever
 from app.store import Store
 from app.understanding import understand
@@ -29,13 +31,16 @@ class Timer:
         return result
 
 
-def rerank(question: str, candidates: List[Candidate], store: Store, client: MistralClient) -> List[Candidate]:
+def rerank(question: str, candidates: List[Candidate], store: Store, client: MistralClient,
+           topic: str = "") -> List[Candidate]:
     """One model call scores every candidate 0-10 against the question; best first."""
     if not candidates:
         return []
     passages = "\n\n".join(f"[{n}] {store.chunks[c.index].text}" for n, c in enumerate(candidates, 1))
     data = client.chat_json([{"role": "system", "content": prompts.RERANK_SYSTEM},
-                             {"role": "user", "content": f"Question: {question}\n\nPassages:\n{passages}"}],
+                             {"role": "user", "content": f"Question: {question}\n"
+                                                         + (f"Topic: {topic}\n" if topic else "")
+                                                         + f"\nPassages:\n{passages}"}],
                             max_tokens=600)
     scores = {int(s["id"]): float(s["score"]) for s in data.get("scores", [])
               if str(s.get("id", "")).isdigit()}
@@ -55,9 +60,13 @@ def evidence_gates(top: List[Candidate]) -> dict:
             "relevance_ok": best_rerank >= config.MIN_RERANK_SCORE}
 
 
+def where(chunk) -> str:
+    return "document overview, AI-generated" if chunk.kind == "overview" else f"page {chunk.page}"
+
+
 def format_passages(top: List[Candidate], store: Store) -> str:
     return "\n\n".join(
-        f"[{n}] ({store.chunks[c.index].doc_name}, page {store.chunks[c.index].page})\n{store.chunks[c.index].text}"
+        f"[{n}] ({store.chunks[c.index].doc_name}, {where(store.chunks[c.index])})\n{store.chunks[c.index].text}"
         for n, c in enumerate(top, 1))
 
 
@@ -75,15 +84,17 @@ def citations_for(answer: str, top: List[Candidate], store: Store) -> List[dict]
     out = []
     for n in used:
         chunk = store.chunks[top[n - 1].index]
-        out.append({"id": n, "document": chunk.doc_name, "page": chunk.page,
-                    "snippet": chunk.text[:280] + ("..." if len(chunk.text) > 280 else "")})
+        snippet = mask_pii(chunk.text[:280] + ("..." if len(chunk.text) > 280 else ""))[0]
+        out.append({"id": n, "document": chunk.doc_name, "page": chunk.page, "kind": chunk.kind,
+                    "snippet": snippet})
     return out
 
 
 def _candidate_trace(cands: List[Candidate], store: Store) -> List[dict]:
     return [{"document": store.chunks[c.index].doc_name, "page": store.chunks[c.index].page,
              "similarity": round(c.cosine, 3), "bm25": round(c.bm25, 2), "fused": round(c.fused, 4),
-             "relevance": c.rerank, "preview": store.chunks[c.index].text[:160]} for c in cands]
+             "relevance": c.rerank, "kind": store.chunks[c.index].kind,
+             "preview": mask_pii(store.chunks[c.index].text[:160])[0]} for c in cands]
 
 
 def answer_question(question: str, history: Optional[List[dict]], store: Store, client: MistralClient,
@@ -97,9 +108,14 @@ def answer_question(question: str, history: Optional[List[dict]], store: Store, 
 
     def done(answer, status, citations=None, **extra):
         trace["timings_ms"] = timer.stages
+        answer, masked = mask_pii(answer)
+        if masked:
+            trace["pii_masked"] = masked
         if u.policy in prompts.DISCLAIMERS and status == "insufficient_evidence":
             answer = f"_{prompts.DISCLAIMERS[u.policy]}_\n\n{answer}"
-        return {"answer": answer, "status": status, "citations": citations or [], "trace": {**trace, **extra}}
+        shaped = structure(answer, u.intent) if status == "answered" else None
+        return {"answer": answer, "status": status, "format": u.intent, "structured": shaped,
+                "citations": citations or [], "trace": {**trace, **extra}}
 
     if u.policy == "pii":
         return done(prompts.PII_REFUSAL, "refused_pii")
@@ -115,7 +131,10 @@ def answer_question(question: str, history: Optional[List[dict]], store: Store, 
         return done(prompts.INSUFFICIENT_EVIDENCE, "insufficient_evidence", gates={"reason": "no matches"})
 
     if use_rerank:
-        candidates = timer.run("rerank", rerank, u.search_query, candidates, store, client)
+        # Judge relevance against the full question: the keyword query loses meaning
+        # ("mandatory requirement" makes a passage saying "voluntary" look irrelevant).
+        candidates = timer.run("rerank", rerank, u.standalone_question, candidates, store, client,
+                               u.search_query)
     top = candidates[:config.TOP_K]
     gates = evidence_gates(top) if use_rerank else {**evidence_gates(top), "relevance_ok": True}
     trace["candidates"] = _candidate_trace(candidates, store)

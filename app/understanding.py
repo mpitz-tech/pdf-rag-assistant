@@ -35,6 +35,14 @@ def _history_text(history: List[dict]) -> str:
     return "\n".join(f"{t['role']}: {t['content'][:500]}" for t in recent)
 
 
+# "What are the (two/main/key) X", "list/name the X", "which reports/documents ...": several parallel items.
+_LIST_QUESTION = re.compile(
+    r"^\s*(?:what|which)\s+are\s+(?:the\s+)?(?:[\w'’]+\s+){0,3}?(?:types|kinds|categories|risks|trends|steps|functions|"
+    r"characteristics|factors|themes|models|ways|reasons|components|requirements)\b"
+    r"|^\s*(?:list|name|enumerate)\b"
+    r"|^\s*which\s+(?:reports|documents|files|pdfs)\b", re.IGNORECASE)
+
+
 def understand(question: str, history: Optional[List[dict]], client: MistralClient) -> Understanding:
     if _GREETING.match(question):
         return Understanding("chitchat", "", [], question, "none", via="rule")
@@ -49,5 +57,7 @@ def understand(question: str, history: Optional[List[dict]], client: MistralClie
     if intent != "chitchat" and not search_query:
         search_query = question          # never search with an empty query
     standalone = (data.get("standalone_question") or "").strip() or question
+    if intent == "factual" and _LIST_QUESTION.search(question):
+        intent = "list"   # rule backstop: the model under-calls lists ("what are the two types of X?")
     subs = [q.strip() for q in data.get("sub_queries") or [] if isinstance(q, str) and q.strip()][:3]
     return Understanding(intent, search_query, subs, standalone, policy, via="model")

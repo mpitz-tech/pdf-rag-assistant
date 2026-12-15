@@ -92,7 +92,7 @@ function inline(s, cites) {
   s = esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|\W)_(.+?)_(?=\W|$)/g, '$1<i>$2</i>');
   return s.replace(/\[(\d+)\]/g, (m, n) => {
     const c = cites.find(x => x.id == n);
-    return c ? `<sup class="cite" title="${esc(c.document)}, p.${c.page}">${n}</sup>` : m;
+    return c ? `<sup class="cite" title="${esc(c.document)}, ${c.kind === 'overview' ? 'document overview' : 'p.' + c.page}">${n}</sup>` : m;
   });
 }
 function renderMarkdown(md, cites) {
@@ -133,6 +133,7 @@ function traceHtml(t, cites) {
       `similarity ${g.best_similarity} vs ${g.min_similarity} <span class="${g.similarity_ok?'pass':'fail'}">${g.similarity_ok?'pass':'fail'}</span> · ` +
       `relevance ${g.best_relevance}/10 vs ${g.min_relevance} <span class="${g.relevance_ok?'pass':'fail'}">${g.relevance_ok?'pass':'fail'}</span>`);
   }
+  if (t.pii_masked) h += row('Privacy', `${t.pii_masked} contact detail(s) masked in the answer`);
   if (t.evidence_check) {
     const e = t.evidence_check;
     h += row('Evidence check', `${e.checked} statements checked, ${e.unsupported.length} unsupported (${e.action})`);
@@ -150,7 +151,7 @@ function traceHtml(t, cites) {
   if (t.candidates) {
     h += '<div class="legend">Passages after hybrid search and re-ranking (top 5 go to the answer model)</div><table class="cands"><tr><th>#</th><th>Document</th><th>Page</th><th>Similarity</th><th>BM25</th><th>Fused</th><th>Relevance</th></tr>';
     t.candidates.forEach((c, k) => {
-      h += `<tr class="${k < 5 ? 'used' : ''}"><td>${k+1}</td><td>${esc(c.document)}</td><td>${c.page}</td><td>${c.similarity}</td><td>${c.bm25}</td><td>${c.fused}</td><td>${c.relevance ?? ''}</td></tr>`;
+      h += `<tr class="${k < 5 ? 'used' : ''}"><td>${k+1}</td><td>${esc(c.document)}</td><td>${c.kind === 'overview' ? 'overview' : c.page}</td><td>${c.similarity}</td><td>${c.bm25}</td><td>${c.fused}</td><td>${c.relevance ?? ''}</td></tr>`;
     });
     h += '</table>';
   }
@@ -181,7 +182,7 @@ document.getElementById('ask').addEventListener('submit', async e => {
     const r = await res.json();
     let html = `<span class="badge b-${r.status}">${LABELS[r.status] || r.status}</span>` + renderMarkdown(r.answer, r.citations);
     if (r.citations.length) html += '<div class="sources">' + r.citations.map(c =>
-      `<div><sup class="cite">${c.id}</sup> <b>${esc(c.document)}</b>, page ${c.page}<div class="snip">${esc(c.snippet)}</div></div>`).join('') + '</div>';
+      `<div><sup class="cite">${c.id}</sup> <b>${esc(c.document)}</b>, ${c.kind === 'overview' ? '<i>document overview (AI-generated)</i>' : 'page ' + c.page}<div class="snip">${esc(c.snippet)}</div></div>`).join('') + '</div>';
     const openTrace = new URLSearchParams(location.search).has('trace') ? ' open' : '';
     html += `<details class="trace"${openTrace}><summary>How I got this</summary>${traceHtml(r.trace, r.citations)}</details>`;
     pending.querySelector('.bubble').innerHTML = html;

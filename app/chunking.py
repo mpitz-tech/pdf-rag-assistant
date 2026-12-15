@@ -25,8 +25,9 @@ class Chunk:
     id: str           # "<doc_id>:<page>:<n>"
     doc_id: str
     doc_name: str
-    page: int
+    page: int         # 1-based page; 0 for the generated document overview
     text: str
+    kind: str = "text"   # "text" (from the PDF) or "overview" (generated at ingestion)
 
 
 def split_sentences(text: str) -> List[str]:
