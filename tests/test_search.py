@@ -41,3 +41,18 @@ def test_rrf_rewards_items_ranked_by_both_lists():
     assert fused[0] in (1, 2)           # both appear high in both lists
     assert set(fused) == {1, 2, 3, 4}
     assert fused.index(3) > fused.index(2)
+
+
+def test_hyphenated_identifiers_are_kept_whole_as_well():
+    tokens = tokenize("What is control IR-4 about? See Form W-4 and the 10-Q.")
+    assert {"ir-4", "w-4", "10-q"} <= set(tokens)
+    assert "ir" in tokens and "4" in tokens          # the parts still match too
+    assert "well-known" not in tokenize("a well-known result")   # ordinary hyphenated words are not identifiers
+
+
+def test_identifier_query_ranks_its_definition_first():
+    docs = ["IR-4 INCIDENT HANDLING Control: Implement an incident handling capability.",
+            "IR-5 INCIDENT MONITORING Control: Track and document incidents. Step 4 of 4.",
+            "Table 4: related controls IR-5, IR-6, 4 4 4 4"]
+    scores = BM25(docs).scores("control IR-4")
+    assert max(range(3), key=lambda i: scores[i]) == 0

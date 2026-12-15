@@ -25,9 +25,20 @@ that the their there these this to was were what when where which who why will w
 do can about into than then them they we you your our""".split())
 
 
+# Identifiers such as "IR-4", "W-4", "10-Q" or "AC-2": letters and digits joined by hyphens, with a digit.
+_IDENTIFIER = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)+")
+
+
 def tokenize(text: str) -> List[str]:
-    """Lowercase word and number tokens; keeps figures like 11.6 or 46,25 intact."""
-    return [t for t in _TOKEN.findall(text.lower()) if t not in STOPWORDS]
+    """Lowercase word and number tokens; keeps figures like 11.6 or 46,25 intact.
+
+    Hyphenated identifiers are also kept whole ("ir-4" as well as "ir" and "4"). Split apart, the
+    "4" matches nearly every page; whole, the identifier is a rare and precise search term.
+    """
+    text = text.lower()
+    tokens = [t for t in _TOKEN.findall(text) if t not in STOPWORDS]
+    tokens += [m for m in _IDENTIFIER.findall(text) if any(ch.isdigit() for ch in m)]
+    return tokens
 
 
 class BM25:
