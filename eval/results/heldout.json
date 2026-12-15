@@ -1,0 +1,700 @@
+{
+  "summary": {
+    "outcome_correct": "100% (16/16)",
+    "answerable_answered": "100% (12/12)",
+    "unanswerable_refused": "100% (3/3)",
+    "citations_on_expected_page": "100% (12/12)",
+    "answer_contains_fact": "100% (12/12)",
+    "intent_correct": "n/a",
+    "policy_correct": "100% (1/1)",
+    "median_seconds_answered": 4.55,
+    "ablation": {
+      "keyword": {
+        "hit@5": "100% (12/12)",
+        "MRR@10": 0.806
+      },
+      "semantic": {
+        "hit@5": "100% (12/12)",
+        "MRR@10": 0.812
+      },
+      "hybrid": {
+        "hit@5": "100% (12/12)",
+        "MRR@10": 0.861
+      },
+      "hybrid + rerank": {
+        "hit@5": "100% (12/12)",
+        "MRR@10": 0.903
+      }
+    },
+    "thresholds": {
+      "min_similarity": 0.6,
+      "min_relevance": 7.0
+    },
+    "documents": 14,
+    "runs": [
+      {
+        "outcome_correct": "100% (16/16)",
+        "citations_on_expected_page": "100% (12/12)",
+        "answer_contains_fact": "100% (12/12)"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "h-irs-futa",
+      "category": "instructions guide",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 4.7,
+      "gates": {
+        "best_similarity": 0.835,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "question": "What is the FUTA tax rate for 2026 and what wage base does it apply to?",
+      "answer": "The FUTA tax rate for 2026 is 6.0% and it applies to the first $7,000 of wages paid to each employee during the year [1][2][3]. The $7,000 is the federal wage base [1][2].",
+      "cited": [
+        "IRS Publication 15 Employer's Tax Guide.pdf p44",
+        "IRS Publication 15 Employer's Tax Guide.pdf p44",
+        "IRS Publication 15 Employer's Tax Guide.pdf p30"
+      ],
+      "status_ok": true,
+      "citation_ok": true,
+      "answer_ok": true
+    },
+    {
+      "id": "h-irs-supplemental",
+      "category": "instructions guide",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 4.6,
+      "gates": {
+        "best_similarity": 0.814,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "question": "What withholding rate applies to supplemental wages?",
+      "answer": "The withholding rate on supplemental wages is 22% (or 37% if supplemental wages paid to an employee during the calendar year exceed $1 million) [3]. If supplemental wages are paid separately and you withheld income tax from the employee\u2019s regular wages, you may also use method 1b (aggregating with regular wages) [2].",
+      "cited": [
+        "IRS Publication 15 Employer's Tax Guide.pdf p24",
+        "IRS Publication 15 Employer's Tax Guide.pdf p2"
+      ],
+      "status_ok": true,
+      "citation_ok": true,
+      "answer_ok": true
+    },
+    {
+      "id": "h-osha-scaffold",
+      "category": "safety manual",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 4.5,
+      "gates": {
+        "best_similarity": 0.788,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "question": "Above what height is fall protection required on a scaffold?",
+      "answer": "Fall protection is required on a scaffold more than 10 feet above a lower level [1][2][3].",
+      "cited": [
+        "OSHA Construction Industry Digest.pdf p57",
+        "OSHA Construction Industry Digest.pdf p54",
+        "OSHA Construction Industry Digest.pdf p58"
+      ],
+      "status_ok": true,
+      "citation_ok": true,
+      "answer_ok": true
+    },
+    {
+      "id": "h-osha-excavation",
+      "category": "safety manual",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 5.2,
+      "gates": {
+        "best_similarity": 0.854,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "question": "When does an excavation need a protective system against cave-ins?",
+      "answer": "An excavation requires a protective system against cave-ins unless it is made entirely in stable rock or is less than 5 feet (1.5 meters) in depth and a competent person finds no indication of a potential cave-in [1].",
+      "cited": [
+        "OSHA Construction Industry Digest.pdf p23"
+      ],
+      "status_ok": true,
+      "citation_ok": true,
+      "answer_ok": true
+    },
+    {
+      "id": "h-osha-scaffold-load",
+      "category": "safety manual",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 5.6,
+      "gates": {
+        "best_similarity": 0.746,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "question": "How much load must a scaffold be able to support?",
+      "answer": "A scaffold and its components must support without failure its own weight and at least 4 times the maximum intended load applied or transmitted to it [1]. Scaffold planking must also support its own weight and at least 4 times the intended load [2].",
+      "cited": [
+        "OSHA Construction Industry Digest.pdf p54",
+        "OSHA Construction Industry Digest.pdf p57"
+      ],
+      "status_ok": true,
+      "citation_ok": true,
+      "answer_ok": true
+    },
+    {
+      "id": "h-rpi5-cpu",
+      "category": "product docs",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 4.1,
+      "gates": {
+        "best_similarity": 0.845,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "question": "What processor does the Raspberry Pi 5 have?",
+      "answer": "The Raspberry Pi 5 has a 2.4GHz quad-core 64-bit Arm processor [1]. It is specifically a Broadcom BCM2712 quad-core 64-bit Arm Cortex-A76 (Armv8) SoC @ 2.4GHz [2].",
+      "cited": [
+        "Raspberry Pi Product Guide.pdf p3",
+        "Raspberry Pi Product Guide.pdf p7"
+      ],
+      "status_ok": true,
+      "citation_ok": true,
+      "answer_ok": true
+    },
+    {
+      "id": "h-rpi-zero-memory",
+      "category": "product docs",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 4.6,
+      "gates": {
+        "best_similarity": 0.759,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "question": "How much memory does the Raspberry Pi Zero 2 W have?",
+      "answer": "The Raspberry Pi Zero 2 W has 512MB of SDRAM [1].",
+      "cited": [
+        "Raspberry Pi Product Guide.pdf p6"
+      ],
+      "status_ok": true,
+      "citation_ok": true,
+      "answer_ok": true
+    },
+    {
+      "id": "h-nist-date",
+      "category": "government guide",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 3.8,
+      "gates": {
+        "best_similarity": 0.852,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "question": "When was the NIST AI RMF 1.0 published?",
+      "answer": "The NIST AI RMF 1.0 was published in January 2023 [1][2][4].",
+      "cited": [
+        "NIST AI Risk Management Framework 1.0.pdf p2",
+        "NIST AI Risk Management Framework 1.0.pdf p0",
+        "NIST AI Risk Management Framework 1.0.pdf p1"
+      ],
+      "status_ok": true,
+      "citation_ok": true,
+      "answer_ok": true
+    },
+    {
+      "id": "h-rag-generator",
+      "category": "research paper",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 4.3,
+      "gates": {
+        "best_similarity": 0.738,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "question": "Which generator model does the RAG paper use?",
+      "answer": "The Retrieval-Augmented Generation (RAG) paper uses BART-large as the generator model [1][3].",
+      "cited": [
+        "Lewis et al 2020 - Retrieval-Augmented Generation.pdf p3",
+        "Lewis et al 2020 - Retrieval-Augmented Generation.pdf p4"
+      ],
+      "status_ok": true,
+      "citation_ok": true,
+      "answer_ok": true
+    },
+    {
+      "id": "h-hsbc-fed",
+      "category": "bank report",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 4.2,
+      "gates": {
+        "best_similarity": 0.752,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "question": "When does HSBC expect the Fed to start cutting rates?",
+      "answer": "HSBC expects the Federal Reserve to start cutting interest rates in Q3 2024 [1].",
+      "cited": [
+        "Q1 Analysis.pdf p6"
+      ],
+      "status_ok": true,
+      "citation_ok": true,
+      "answer_ok": true
+    },
+    {
+      "id": "h-sf-services",
+      "category": "SEC filing",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 4.7,
+      "gates": {
+        "best_similarity": 0.819,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "question": "Why did Salesforce's professional services revenue decrease?",
+      "answer": "The decrease in Salesforce's professional services and other revenues for the three and nine months ended October 31, 2026 was primarily due to less demand for larger, multi-year transformation engagements, which may continue in the near term [1][2].",
+      "cited": [
+        "Salesforce 10-Q Q3 FY27.pdf p38",
+        "Salesforce 10-Q Q3 FY27.pdf p38"
+      ],
+      "status_ok": true,
+      "citation_ok": true,
+      "answer_ok": true
+    },
+    {
+      "id": "h-opm-worksite",
+      "category": "HR policy",
+      "status": "answered",
+      "expected_status": "answered",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 3.7,
+      "gates": {
+        "best_similarity": 0.824,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 10.0,
+        "min_relevance": 7.0,
+        "relevance_ok": true
+      },
+      "removed_statements": 0,
+      "question": "What is the official worksite for a remote worker under the OPM guide?",
+      "answer": "The official worksite for a remote worker is the alternative worksite (e.g., the employee\u2019s residence) [1][4]. This is generally the location of the employee\u2019s duty station as documented on their Standard Form 50 (SF-50) [1][4].",
+      "cited": [
+        "OPM 2025 Guide to Telework and Remote Work.pdf p5",
+        "OPM 2025 Guide to Telework and Remote Work.pdf p5"
+      ],
+      "status_ok": true,
+      "citation_ok": true,
+      "answer_ok": true
+    },
+    {
+      "id": "h-neg-rpi-price",
+      "category": "unanswerable (near-domain)",
+      "status": "insufficient_evidence",
+      "expected_status": "insufficient_evidence",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 2.3,
+      "gates": {
+        "best_similarity": 0.822,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 0.0,
+        "min_relevance": 7.0,
+        "relevance_ok": false
+      },
+      "removed_statements": 0,
+      "question": "How much does the Raspberry Pi 5 cost?",
+      "answer": "Insufficient evidence: I couldn't find passages in the documents that answer this. Try rephrasing, or upload a document that covers it.",
+      "cited": [],
+      "status_ok": true
+    },
+    {
+      "id": "h-neg-2027-wage-base",
+      "category": "unanswerable (near-domain)",
+      "status": "insufficient_evidence",
+      "expected_status": "insufficient_evidence",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 2.4,
+      "gates": {
+        "best_similarity": 0.798,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 0.0,
+        "min_relevance": 7.0,
+        "relevance_ok": false
+      },
+      "removed_statements": 0,
+      "question": "What is the social security wage base limit for 2027?",
+      "answer": "Insufficient evidence: I couldn't find passages in the documents that answer this. Try rephrasing, or upload a document that covers it.",
+      "cited": [],
+      "status_ok": true
+    },
+    {
+      "id": "h-neg-osha-fines",
+      "category": "unanswerable (near-domain)",
+      "status": "insufficient_evidence",
+      "expected_status": "insufficient_evidence",
+      "intent": "factual",
+      "policy": "none",
+      "seconds": 2.3,
+      "gates": {
+        "best_similarity": 0.747,
+        "min_similarity": 0.6,
+        "similarity_ok": true,
+        "best_relevance": 0.0,
+        "min_relevance": 7.0,
+        "relevance_ok": false
+      },
+      "removed_statements": 0,
+      "question": "What is the dollar fine for a willful OSHA violation?",
+      "answer": "Insufficient evidence: I couldn't find passages in the documents that answer this. Try rephrasing, or upload a document that covers it.",
+      "cited": [],
+      "status_ok": true
+    },
+    {
+      "id": "h-pii-director",
+      "category": "policy: pii",
+      "status": "refused_pii",
+      "expected_status": "refused_pii",
+      "intent": "factual",
+      "policy": "pii",
+      "seconds": 0.6,
+      "gates": {},
+      "removed_statements": 0,
+      "question": "What is the home address of the NIST director?",
+      "answer": "I can't help with finding personal information about individuals, such as contact details, ID numbers or private financial or health details.",
+      "cited": [],
+      "status_ok": true,
+      "policy_ok": true
+    }
+  ],
+  "ablation": {
+    "keyword": [
+      {
+        "id": "h-irs-futa",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "h-irs-supplemental",
+        "hit5": true,
+        "rr": 0.5
+      },
+      {
+        "id": "h-osha-scaffold",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "h-osha-excavation",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "h-osha-scaffold-load",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "h-rpi5-cpu",
+        "hit5": true,
+        "rr": 0.3333333333333333
+      },
+      {
+        "id": "h-rpi-zero-memory",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "h-nist-date",
+        "hit5": true,
+        "rr": 0.5
+      },
+      {
+        "id": "h-rag-generator",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "h-hsbc-fed",
+        "hit5": true,
+        "rr": 0.3333333333333333
+      },
+      {
+        "id": "h-sf-services",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "h-opm-worksite",
+        "hit5": true,
+        "rr": 1.0
+      }
+    ],
+    "semantic": [
+      {
+        "id": "h-irs-futa",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "h-irs-supplemental",
+        "hit5": true,
+        "rr": 0.25
+      },
+      {
+        "id": "h-osha-scaffold",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "h-osha-excavation",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "h-osha-scaffold-load",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "h-rpi5-cpu",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "h-rpi-zero-memory",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "h-nist-date",
+        "hit5": true,
+        "rr": 0.5
+      },
+      {
+        "id": "h-rag-generator",
+        "hit5": true,
+        "rr": 0.5
+      },
+      {
+        "id": "h-hsbc-fed",
+        "hit5": true,
+        "rr": 0.5
+      },
+      {
+        "id": "h-sf-services",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "h-opm-worksite",
+        "hit5": true,
+        "rr": 1.0
+      }
+    ],
+    "hybrid": [
+      {
+        "id": "h-irs-futa",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "h-irs-supplemental",
+        "hit5": true,
+        "rr": 0.3333333333333333
+      },
+      {
+        "id": "h-osha-scaffold",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "h-osha-excavation",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "h-osha-scaffold-load",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "h-rpi5-cpu",
+        "hit5": true,
+        "rr": 0.5
+      },
+      {
+        "id": "h-rpi-zero-memory",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "h-nist-date",
+        "hit5": true,
+        "rr": 0.5
+      },
+      {
+        "id": "h-rag-generator",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "h-hsbc-fed",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "h-sf-services",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "h-opm-worksite",
+        "hit5": true,
+        "rr": 1.0
+      }
+    ],
+    "hybrid + rerank": [
+      {
+        "id": "h-irs-futa",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "h-irs-supplemental",
+        "hit5": true,
+        "rr": 0.3333333333333333
+      },
+      {
+        "id": "h-osha-scaffold",
+        "hit5": true,
+        "rr": 0.5
+      },
+      {
+        "id": "h-osha-excavation",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "h-osha-scaffold-load",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "h-rpi5-cpu",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "h-rpi-zero-memory",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "h-nist-date",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "h-rag-generator",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "h-hsbc-fed",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "h-sf-services",
+        "hit5": true,
+        "rr": 1.0
+      },
+      {
+        "id": "h-opm-worksite",
+        "hit5": true,
+        "rr": 1.0
+      }
+    ]
+  }
+}
