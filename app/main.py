@@ -1,11 +1,26 @@
 """FastAPI entry point: one endpoint to ingest PDFs, one to ask questions."""
 
+from functools import lru_cache
 from typing import List
 
 from fastapi import FastAPI, File, UploadFile
 from pydantic import BaseModel
 
+from app.ingest import ingest_pdf
+from app.mistral_client import MistralClient
+from app.store import Store
+
 app = FastAPI(title="PDF RAG Assistant")
+
+
+@lru_cache
+def get_store() -> Store:
+    return Store()
+
+
+@lru_cache
+def get_client() -> MistralClient:
+    return MistralClient()
 
 
 class Turn(BaseModel):
@@ -21,7 +36,19 @@ class QueryRequest(BaseModel):
 @app.post("/ingest")
 async def ingest(files: List[UploadFile] = File(...)):
     """Accept one or more PDF files and add them to the knowledge base."""
-    return {"files": [{"name": f.filename, "status": "not implemented yet"} for f in files]}
+    results = []
+    for upload in files:
+        data = await upload.read()
+        results.append(ingest_pdf(upload.filename or "upload.pdf", data, get_store(), get_client()))
+    return {"files": results}
+
+
+@app.get("/documents")
+def documents():
+    """List ingested documents (used by the UI sidebar)."""
+    store = get_store()
+    return {"documents": [{"doc_id": d, **info} for d, info in store.documents.items()],
+            "total_chunks": len(store.chunks)}
 
 
 @app.post("/query")
