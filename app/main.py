@@ -7,6 +7,7 @@ from fastapi import FastAPI, File, UploadFile
 from pydantic import BaseModel
 
 from app.ingest import ingest_pdf
+from app.pipeline import answer_question
 from app.mistral_client import MistralClient
 from app.store import Store
 
@@ -52,6 +53,7 @@ def documents():
 
 
 @app.post("/query")
-async def query(req: QueryRequest):
-    """Answer a question from the ingested PDFs."""
-    return {"answer": "not implemented yet", "question": req.question}
+def query(req: QueryRequest):
+    """Answer a question from the ingested PDFs, with citations and a trace of every step."""
+    history = [t.model_dump() for t in req.history]
+    return answer_question(req.question, history, get_store(), get_client())

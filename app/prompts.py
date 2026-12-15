@@ -11,6 +11,8 @@ Return a JSON object with exactly these keys:
 - "search_query": a standalone search query for the documents. Resolve pronouns and follow-ups using the
   conversation ("what about their debt?" -> "Salesforce debt"). Keep names, numbers and key terms; drop filler words.
   Empty string for chitchat.
+- "standalone_question": the user's message rewritten as a complete question that makes sense without the
+  conversation. Same as the message if it already does.
 - "policy": one of
     "none"
     "pii"      asks for personal data about a private individual (home address, phone, email, ID or account numbers,

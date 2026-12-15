@@ -24,6 +24,7 @@ _GREETING = re.compile(
 class Understanding:
     intent: str
     search_query: str
+    standalone_question: str
     policy: str
     via: str          # "rule" or "model"
 
@@ -35,15 +36,16 @@ def _history_text(history: List[dict]) -> str:
 
 def understand(question: str, history: Optional[List[dict]], client: MistralClient) -> Understanding:
     if _GREETING.match(question):
-        return Understanding("chitchat", "", "none", via="rule")
+        return Understanding("chitchat", "", question, "none", via="rule")
 
     user = f"Conversation so far:\n{_history_text(history or []) or '(none)'}\n\nNew message: {question}"
     data = client.chat_json([{"role": "system", "content": prompts.UNDERSTAND_SYSTEM},
-                             {"role": "user", "content": user}], max_tokens=200)
+                             {"role": "user", "content": user}], max_tokens=300)
 
     intent = data.get("intent") if data.get("intent") in INTENTS else "factual"
     policy = data.get("policy") if data.get("policy") in POLICIES else "none"
     search_query = (data.get("search_query") or "").strip()
     if intent != "chitchat" and not search_query:
         search_query = question          # never search with an empty query
-    return Understanding(intent, search_query, policy, via="model")
+    standalone = (data.get("standalone_question") or "").strip() or question
+    return Understanding(intent, search_query, standalone, policy, via="model")
