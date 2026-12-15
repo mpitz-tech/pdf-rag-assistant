@@ -11,3 +11,6 @@ data/index/
 data/private/
 
 .DS_Store
+
+# Demo PDFs (downloaded locally, see docs/sample-documents.md)
+data/docs/

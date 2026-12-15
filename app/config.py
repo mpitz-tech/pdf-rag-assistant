@@ -25,6 +25,7 @@ CHUNK_WORDS = 300          # target words per chunk
 CHUNK_OVERLAP_WORDS = 50   # words repeated between neighbouring chunks
 MIN_CHUNK_WORDS = 20       # shorter leftovers are merged into the previous chunk on the same page
 SLIDE_MAX_WORDS = 120      # pages this short are treated as one chunk (slides, title pages)
+MIN_PAGE_WORDS = 8         # pages with less text than this are skipped (after OCR)
 
 # Retrieval
 CANDIDATES_PER_SEARCH = 30  # how many results each search contributes before fusion
