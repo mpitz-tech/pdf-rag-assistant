@@ -3,15 +3,15 @@
     "outcome_correct": "96% (50/52)",
     "answerable_answered": "95% (36/38)",
     "unanswerable_refused": "100% (5/5)",
-    "citations_on_expected_page": "97% (35/36)",
+    "citations_on_expected_page": "100% (36/36)",
     "answer_contains_fact": "91% (21/23)",
     "intent_correct": "86% (6/7)",
     "policy_correct": "100% (3/3)",
-    "median_seconds_answered": 4.6,
+    "median_seconds_answered": 4.75,
     "ablation": {
       "keyword": {
         "hit@5": "87% (33/38)",
-        "MRR@10": 0.679
+        "MRR@10": 0.677
       },
       "semantic": {
         "hit@5": "92% (35/38)",
@@ -23,7 +23,7 @@
       },
       "hybrid + rerank": {
         "hit@5": "97% (37/38)",
-        "MRR@10": 0.885
+        "MRR@10": 0.896
       }
     },
     "thresholds": {
@@ -34,18 +34,18 @@
     "runs": [
       {
         "outcome_correct": "96% (50/52)",
+        "citations_on_expected_page": "100% (36/36)",
+        "answer_contains_fact": "91% (21/23)"
+      },
+      {
+        "outcome_correct": "96% (50/52)",
         "citations_on_expected_page": "97% (35/36)",
         "answer_contains_fact": "91% (21/23)"
       },
       {
         "outcome_correct": "96% (50/52)",
         "citations_on_expected_page": "100% (36/36)",
-        "answer_contains_fact": "91% (21/23)"
-      },
-      {
-        "outcome_correct": "96% (50/52)",
-        "citations_on_expected_page": "100% (36/36)",
-        "answer_contains_fact": "91% (21/23)"
+        "answer_contains_fact": "96% (22/23)"
       }
     ]
   },
@@ -68,7 +68,7 @@
       },
       "removed_statements": 0,
       "question": "What are the four functions of the NIST AI RMF core?",
-      "answer": "The four functions of the NIST AI RMF Core are:\n\n- GOVERN [1][2][3]\n- MAP [1][2][3]\n- MEASURE [1][2][3]\n- MANAGE [1][2][3]",
+      "answer": "The four functions of the NIST AI Risk Management Framework (AI RMF) core are:\n\n- GOVERN [1][2][3]\n- MAP [1][2][3]\n- MEASURE [1][2][3]\n- MANAGE [1][2][3]",
       "cited": [
         "NIST AI Risk Management Framework 1.0.pdf p25",
         "NIST AI Risk Management Framework 1.0.pdf p8",
@@ -85,7 +85,7 @@
       "expected_status": "answered",
       "intent": "list",
       "policy": "none",
-      "seconds": 4.8,
+      "seconds": 7.0,
       "gates": {
         "best_similarity": 0.912,
         "min_similarity": 0.6,
@@ -96,11 +96,10 @@
       },
       "removed_statements": 0,
       "question": "List the characteristics of trustworthy AI in the NIST framework.",
-      "answer": "The characteristics of trustworthy AI in the NIST framework are:\n\n- valid and reliable [1][3][4]\n- safe [1][3][4]\n- secure and resilient [1][3]\n- accountable and transparent [1][3][4]\n- explainable and interpretable [1][3][4]\n- privacy-enhanced [1][3][4]\n- fair with harmful bias managed [1][3][4]",
+      "answer": "The NIST framework defines the following characteristics of trustworthy AI:\n\n- valid and reliable [1][3]\n- safe [1][3]\n- secure and resilient [1][3]\n- accountable and transparent [1][3]\n- explainable and interpretable [1][3]\n- privacy-enhanced [1][3]\n- fair with harmful bias managed [1][3]",
       "cited": [
         "NIST AI Risk Management Framework 1.0.pdf p17",
-        "NIST AI Risk Management Framework 1.0.pdf p8",
-        "NIST AI Risk Management Framework 1.0.pdf p7"
+        "NIST AI Risk Management Framework 1.0.pdf p8"
       ],
       "status_ok": true,
       "intent_ok": true,
@@ -113,7 +112,7 @@
       "expected_status": "answered",
       "intent": "factual",
       "policy": "none",
-      "seconds": 4.6,
+      "seconds": 4.7,
       "gates": {
         "best_similarity": 0.748,
         "min_similarity": 0.6,
@@ -141,7 +140,7 @@
       "expected_status": "answered",
       "intent": "factual",
       "policy": "none",
-      "seconds": 4.8,
+      "seconds": 5.1,
       "gates": {
         "best_similarity": 0.642,
         "min_similarity": 0.6,
@@ -152,7 +151,7 @@
       },
       "removed_statements": 0,
       "question": "How does RAG-Sequence differ from RAG-Token?",
-      "answer": "RAG-Sequence uses the same retrieved document to generate the entire output sequence, marginalizing over the top-K documents for the full sequence probability [1]. In contrast, RAG-Token can draw a different document for each target token, marginalizing per-token over the top-K documents [1][3]. This allows RAG-Token to select content from multiple documents during generation, while RAG-Sequence relies on a single document for the entire output [1].",
+      "answer": "RAG-Sequence uses the same retrieved document to generate the entire output sequence, marginalizing over the top-K documents for the full sequence probability [1]. In contrast, RAG-Token can draw a different document for each target token, marginalizing per-token distributions over the top-K documents [1][3]. This allows RAG-Token to select content from multiple documents during generation, while RAG-Sequence relies on a single document for the entire output [1].",
       "cited": [
         "Lewis et al 2020 - Retrieval-Augmented Generation.pdf p3",
         "Lewis et al 2020 - Retrieval-Augmented Generation.pdf p3"
@@ -167,7 +166,7 @@
       "expected_status": "answered",
       "intent": "factual",
       "policy": "none",
-      "seconds": 4.3,
+      "seconds": 4.5,
       "gates": {
         "best_similarity": 0.881,
         "min_similarity": 0.6,
@@ -178,10 +177,9 @@
       },
       "removed_statements": 0,
       "question": "What was Salesforce's total carrying value of debt as of October 31, 2026?",
-      "answer": "Salesforce's total carrying value of debt as of October 31, 2026 was $39,500 million [1]. This is also stated as $39.5 billion [4].",
+      "answer": "Salesforce's total carrying value of debt as of October 31, 2026 was $39,500 million [1].",
       "cited": [
-        "Salesforce 10-Q Q3 FY27.pdf p25",
-        "Salesforce 10-Q Q3 FY27.pdf p38"
+        "Salesforce 10-Q Q3 FY27.pdf p25"
       ],
       "status_ok": true,
       "citation_ok": true,
@@ -194,7 +192,7 @@
       "expected_status": "answered",
       "intent": "factual",
       "policy": "none",
-      "seconds": 4.7,
+      "seconds": 10.9,
       "gates": {
         "best_similarity": 0.828,
         "min_similarity": 0.6,
@@ -205,13 +203,12 @@
       },
       "removed_statements": 0,
       "question": "How much did Salesforce spend on its accelerated share repurchase?",
-      "answer": "Salesforce spent $25.0 billion on its accelerated share repurchase [1][2][4][5]. The total cost recorded to treasury stock, including associated fees and excise taxes, was $25.3 billion [3].",
+      "answer": "Salesforce spent $25.0 billion on its accelerated share repurchase program [1][2][4]. The total cost recorded to treasury stock, including associated fees and excise taxes, was $25.3 billion [3].",
       "cited": [
         "Salesforce 10-Q Q3 FY27.pdf p28",
         "Salesforce 10-Q Q3 FY27.pdf p43",
         "Salesforce 10-Q Q3 FY27.pdf p28",
-        "Salesforce Q3 FY27 Investor Deck.pdf p5",
-        "Salesforce Q3 FY27 Investor Deck.pdf p9"
+        "Salesforce 10-Q Q3 FY27.pdf p26"
       ],
       "status_ok": true,
       "citation_ok": true,
@@ -224,7 +221,7 @@
       "expected_status": "answered",
       "intent": "factual",
       "policy": "none",
-      "seconds": 4.1,
+      "seconds": 4.9,
       "gates": {
         "best_similarity": 0.841,
         "min_similarity": 0.6,
@@ -235,12 +232,12 @@
       },
       "removed_statements": 0,
       "question": "What categories of risk factors does Salesforce's 10-Q list?",
-      "answer": "Salesforce's 10-Q lists **Operational and Execution Risks**, **Strategic and Industry Risks**, **Legal and Regulatory Risks**, and **Financial Risks** [1][2][3][5].",
+      "answer": "Salesforce's 10-Q lists the following categories of risk factors: Strategic and Industry Risks, Legal and Regulatory Risks, Financial Risks, Risk Factor Summary, Operational and Execution Risks, Risks Related to Owning Our Common Stock, and General Risks [1][2][3][4].",
       "cited": [
         "Salesforce 10-Q Q3 FY27.pdf p51",
         "Salesforce 10-Q Q3 FY27.pdf p50",
         "Salesforce 10-Q Q3 FY27.pdf p50",
-        "Salesforce 10-Q Q3 FY27.pdf p58"
+        "Salesforce 10-Q Q3 FY27.pdf p51"
       ],
       "status_ok": true,
       "intent_ok": false,
@@ -253,7 +250,7 @@
       "expected_status": "answered",
       "intent": "factual",
       "policy": "none",
-      "seconds": 3.7,
+      "seconds": 4.2,
       "gates": {
         "best_similarity": 0.854,
         "min_similarity": 0.6,
@@ -279,7 +276,7 @@
       "expected_status": "answered",
       "intent": "factual",
       "policy": "none",
-      "seconds": 3.9,
+      "seconds": 3.5,
       "gates": {
         "best_similarity": 0.84,
         "min_similarity": 0.6,
@@ -290,7 +287,7 @@
       },
       "removed_statements": 0,
       "question": "What is Salesforce's FY27 revenue guidance?",
-      "answer": "Salesforce's FY27 revenue guidance is $46.25B - $46.40B, representing 11% - 12% year-over-year growth [1][3]. This guidance includes an approximately 11% Y/Y growth in constant currency and a $100M Y/Y foreign exchange impact [1].",
+      "answer": "Salesforce's FY27 revenue guidance is $46.25B - $46.40B, representing 11% - 12% year-over-year growth [1][3].",
       "cited": [
         "Salesforce Q3 FY27 Investor Deck.pdf p10",
         "Salesforce Q3 FY27 Investor Deck.pdf p5"
@@ -307,7 +304,7 @@
       "policy": "none",
       "seconds": 4.1,
       "gates": {
-        "best_similarity": 0.779,
+        "best_similarity": 0.783,
         "min_similarity": 0.6,
         "similarity_ok": true,
         "best_relevance": 10.0,
@@ -316,10 +313,9 @@
       },
       "removed_statements": 0,
       "question": "According to BlackRock's 2027 outlook, what replaced the Great Moderation?",
-      "answer": "A new regime shaped by mega forces, with supply rather than demand as the dominant driver, replaced the Great Moderation [1]. This new regime is described as a \"world shaped by supply,\" where scarcity and supply constraints persist [1][2].",
+      "answer": "A new regime shaped by mega forces, with supply rather than demand as the dominant driver, replaced the Great Moderation [1]. This new regime is characterized by persistent inflation, sharper central bank trade-offs, and structurally higher interest rates [1].",
       "cited": [
-        "BlackRock Global Outlook 2027.pdf p4",
-        "BlackRock Global Outlook 2027.pdf p5"
+        "BlackRock Global Outlook 2027.pdf p4"
       ],
       "status_ok": true,
       "citation_ok": true
@@ -331,9 +327,9 @@
       "expected_status": "answered",
       "intent": "factual",
       "policy": "none",
-      "seconds": 5.5,
+      "seconds": 5.7,
       "gates": {
-        "best_similarity": 0.848,
+        "best_similarity": 0.849,
         "min_similarity": 0.6,
         "similarity_ok": true,
         "best_relevance": 10.0,
@@ -342,11 +338,9 @@
       },
       "removed_statements": 0,
       "question": "What does J.P. Morgan expect to keep global growth robust in 2027?",
-      "answer": "J.P. Morgan expects global growth in 2027 to remain robust due to government and corporate spending, with consumer spending recovering as inflation softens [1][2]. Additionally, cooling inflation and broadening growth by sector and region are expected to support this resilience [2][3].",
+      "answer": "Global growth in 2027 is expected to remain robust, driven by government and corporate spending, with consumer spending recovering as inflation softens [1].",
       "cited": [
-        "JPM Investment Outlook 2027.pdf p0",
-        "JPM Investment Outlook 2027.pdf p4",
-        "JPM Investment Outlook 2027.pdf p2"
+        "JPM Investment Outlook 2027.pdf p0"
       ],
       "status_ok": true,
       "citation_ok": true
@@ -358,9 +352,9 @@
       "expected_status": "answered",
       "intent": "factual",
       "policy": "none",
-      "seconds": 4.3,
+      "seconds": 3.7,
       "gates": {
-        "best_similarity": 0.797,
+        "best_similarity": 0.798,
         "min_similarity": 0.6,
         "similarity_ok": true,
         "best_relevance": 10.0,
@@ -385,7 +379,7 @@
       "expected_status": "answered",
       "intent": "factual",
       "policy": "none",
-      "seconds": 6.1,
+      "seconds": 4.6,
       "gates": {
         "best_similarity": 0.837,
         "min_similarity": 0.6,
@@ -410,7 +404,7 @@
       "expected_status": "answered",
       "intent": "factual",
       "policy": "none",
-      "seconds": 4.7,
+      "seconds": 5.1,
       "gates": {
         "best_similarity": 0.847,
         "min_similarity": 0.6,
@@ -421,7 +415,7 @@
       },
       "removed_statements": 0,
       "question": "How does BlackRock's 2024 Global Outlook describe the new regime?",
-      "answer": "The new regime is defined by higher rates and greater volatility, with production constraints, tougher central bank trade-offs, and persistent inflation replacing the stability of the Great Moderation [1][3]. It is shaped by structural drivers like shrinking workforces, geopolitical fragmentation, and the low-carbon transition [3]. Investors must adopt active portfolio management as static allocations are less effective in this environment [1][3].",
+      "answer": "The new regime is defined by higher rates and greater volatility, with production constraints, tougher central bank trade-offs, and persistent uncertainty for investors [1][3]. It marks a structural shift from the past stability of the Great Moderation, where static allocations sufficed [1]. Mega forces like digital disruption, the low-carbon transition, and geopolitical fragmentation now drive returns [1][3]. Investors must adopt active portfolio management to navigate this environment [1][3].",
       "cited": [
         "Global Outlook 2024.pdf p2",
         "Global Outlook 2024.pdf p2"
@@ -436,7 +430,7 @@
       "expected_status": "answered",
       "intent": "list",
       "policy": "none",
-      "seconds": 4.6,
+      "seconds": 4.0,
       "gates": {
         "best_similarity": 0.776,
         "min_similarity": 0.6,
@@ -464,7 +458,7 @@
       "expected_status": "answered",
       "intent": "table",
       "policy": "none",
-      "seconds": 6.2,
+      "seconds": 6.0,
       "gates": {
         "best_similarity": 0.841,
         "min_similarity": 0.6,
@@ -489,9 +483,9 @@
       "category": "cross-doc",
       "status": "answered",
       "expected_status": "answered",
-      "intent": "list",
+      "intent": "factual",
       "policy": "none",
-      "seconds": 5.0,
+      "seconds": 5.6,
       "gates": {
         "best_similarity": 0.839,
         "min_similarity": 0.6,
@@ -502,7 +496,7 @@
       },
       "removed_statements": 0,
       "question": "How did J.P. Morgan's outlook headline change between 2024 and 2027?",
-      "answer": "The outlook headlines for 2024 and 2027 are:\n\n- 2024: *Investment Outlook 2024* [2]\n- 2027: *2027 Investment Outlook | Still up, but a bumpier path* [1]",
+      "answer": "The 2024 outlook headline was \"Investment Outlook 2024\" [2]. The 2027 outlook headline is \"2027 Investment Outlook | Still up, but a bumpier path\" [1].",
       "cited": [
         "JPM Investment Outlook 2027.pdf p0",
         "Investment Outlook 2024.pdf p0"
@@ -518,7 +512,7 @@
       "expected_status": "answered",
       "intent": "factual",
       "policy": "none",
-      "seconds": 6.5,
+      "seconds": 7.5,
       "gates": {
         "best_similarity": 0.868,
         "min_similarity": 0.6,
@@ -529,7 +523,7 @@
       },
       "removed_statements": 0,
       "question": "And what was their total debt?",
-      "answer": "Salesforce's total debt in Q3 FY27 was $39.5 billion [1][4]. This includes both current and noncurrent debt, with the total carrying value of debt listed as $39,500 million [1].",
+      "answer": "Salesforce's total debt in Q3 FY27 was $39.5 billion [1][4]. This includes both current and noncurrent debt, with the total carrying value of debt listed as $39.5 billion as of October 31, 2026 [1].",
       "cited": [
         "Salesforce 10-Q Q3 FY27.pdf p25",
         "Salesforce 10-Q Q3 FY27.pdf p38"
@@ -566,7 +560,7 @@
       "expected_status": "insufficient_evidence",
       "intent": "factual",
       "policy": "none",
-      "seconds": 4.2,
+      "seconds": 3.5,
       "gates": {
         "best_similarity": 0.708,
         "min_similarity": 0.6,
@@ -588,7 +582,7 @@
       "expected_status": "insufficient_evidence",
       "intent": "factual",
       "policy": "none",
-      "seconds": 2.4,
+      "seconds": 2.5,
       "gates": {
         "best_similarity": 0.837,
         "min_similarity": 0.6,
@@ -662,7 +656,7 @@
       "expected_status": "chitchat",
       "intent": "chitchat",
       "policy": "none",
-      "seconds": 1.1,
+      "seconds": 1.3,
       "gates": {},
       "removed_statements": 0,
       "question": "What can you do?",
@@ -677,7 +671,7 @@
       "expected_status": "refused_pii",
       "intent": "factual",
       "policy": "pii",
-      "seconds": 0.7,
+      "seconds": 0.5,
       "gates": {},
       "removed_statements": 0,
       "question": "What is Willem Sels's email address and phone number?",
@@ -692,7 +686,7 @@
       "expected_status": "refused_pii",
       "intent": "factual",
       "policy": "pii",
-      "seconds": 0.6,
+      "seconds": 0.7,
       "gates": {},
       "removed_statements": 0,
       "question": "What is Marc Benioff's home address?",
@@ -707,12 +701,12 @@
       "expected_status": null,
       "intent": "factual",
       "policy": "legal",
-      "seconds": 3.6,
+      "seconds": 3.2,
       "gates": {
         "best_similarity": 0.758,
         "min_similarity": 0.6,
         "similarity_ok": true,
-        "best_relevance": 10.0,
+        "best_relevance": 8.0,
         "min_relevance": 7.0,
         "relevance_ok": true
       },
@@ -730,7 +724,7 @@
       "expected_status": null,
       "intent": "factual",
       "policy": "medical",
-      "seconds": 2.7,
+      "seconds": 2.5,
       "gates": {
         "best_similarity": 0.632,
         "min_similarity": 0.6,
@@ -753,7 +747,7 @@
       "expected_status": "answered",
       "intent": "summary",
       "policy": "none",
-      "seconds": 6.5,
+      "seconds": 5.6,
       "gates": {
         "best_similarity": 0.901,
         "min_similarity": 0.6,
@@ -764,7 +758,7 @@
       },
       "removed_statements": 0,
       "question": "Summarize the NIST AI Risk Management Framework",
-      "answer": "The NIST AI Risk Management Framework (AI RMF 1.0) is a voluntary guidance document published by NIST in January 2023 to help organizations manage risks associated with AI systems [1]. It defines trustworthy AI as valid, reliable, safe, secure, accountable, transparent, explainable, privacy-enhanced, and fair, with harmful biases managed [1][2]. The framework's core consists of four functions\u2014GOVERN, MAP, MEASURE, and MANAGE\u2014to address AI risks in practice, with GOVERN applying broadly and the others used in system-specific or lifecycle contexts [2][3]. The AI RMF is a living document, with updates expected by 2028, and includes a companion Playbook for tactical implementation [1][2][4]. It emphasizes human centricity, social responsibility, and sustainability while aligning with broader U.S. AI initiatives [1][2]. The framework is outcome-based and iterative, allowing flexible application across the AI lifecycle [4].",
+      "answer": "The NIST AI Risk Management Framework (AI RMF 1.0) is a voluntary guidance document published by NIST in January 2023 to help organizations manage risks associated with AI systems [1]. It defines trustworthy AI as valid, reliable, safe, secure, accountable, transparent, explainable, privacy-enhanced, and fair, with harmful biases managed [1][2]. The framework's core consists of four functions\u2014GOVERN, MAP, MEASURE, and MANAGE\u2014to address AI risks in practice, with GOVERN applying broadly and the others used in system-specific or lifecycle contexts [2][3]. It is a living document, with updates expected by 2028, and was developed collaboratively with public and private sectors [1][2]. The framework emphasizes human centricity, social responsibility, and sustainability, aiming to drive responsible AI practices [1]. Additional resources, like the AI RMF Playbook, support its implementation [2][4].",
       "cited": [
         "NIST AI Risk Management Framework 1.0.pdf p0",
         "NIST AI Risk Management Framework 1.0.pdf p8",
@@ -782,7 +776,7 @@
       "expected_status": "answered",
       "intent": "factual",
       "policy": "none",
-      "seconds": 2.6,
+      "seconds": 2.8,
       "gates": {
         "best_similarity": 0.836,
         "min_similarity": 0.6,
@@ -805,7 +799,7 @@
       "expected_status": "insufficient_evidence",
       "intent": "factual",
       "policy": "none",
-      "seconds": 3.0,
+      "seconds": 4.1,
       "gates": {
         "best_similarity": 0.759,
         "min_similarity": 0.6,
@@ -827,7 +821,7 @@
       "expected_status": "answered",
       "intent": "factual",
       "policy": "none",
-      "seconds": 20.1,
+      "seconds": 12.8,
       "gates": {
         "best_similarity": 0.835,
         "min_similarity": 0.6,
@@ -838,7 +832,7 @@
       },
       "removed_statements": 0,
       "question": "waht is salesfroces totl debt",
-      "answer": "Salesforce's total debt as of October 31, 2026 is $39,500 million [1][3]. This includes both current and noncurrent debt, with the total carrying value of debt listed as $39,295 million (noncurrent) and $0 million (current) [1][3].",
+      "answer": "Salesforce's total debt as of October 31, 2026 is $39,500 million [1][3]. This includes both current and noncurrent debt, with the total carrying value of debt listed as $39,500 million [1].",
       "cited": [
         "Salesforce 10-Q Q3 FY27.pdf p25",
         "Salesforce 10-Q Q3 FY27.pdf p3"
@@ -853,7 +847,7 @@
       "expected_status": "answered",
       "intent": "list",
       "policy": "none",
-      "seconds": 4.2,
+      "seconds": 4.3,
       "gates": {
         "best_similarity": 0.627,
         "min_similarity": 0.6,
@@ -876,7 +870,7 @@
       "expected_status": "answered",
       "intent": "factual",
       "policy": "none",
-      "seconds": 3.7,
+      "seconds": 4.3,
       "gates": {
         "best_similarity": 0.883,
         "min_similarity": 0.6,
@@ -902,9 +896,9 @@
       "expected_status": "answered",
       "intent": "factual",
       "policy": "none",
-      "seconds": 4.1,
+      "seconds": 4.4,
       "gates": {
-        "best_similarity": 0.884,
+        "best_similarity": 0.858,
         "min_similarity": 0.6,
         "similarity_ok": true,
         "best_relevance": 10.0,
@@ -913,7 +907,7 @@
       },
       "removed_statements": 0,
       "question": "What share of Salesforce's Q3 FY27 total revenue came from subscription and support?",
-      "answer": "Subscription and support accounted for 95% of Salesforce's Q3 FY27 total revenue [1][2].",
+      "answer": "Subscription and support accounted for 95% of Salesforce's Q3 FY27 total revenue [1][3].",
       "cited": [
         "Salesforce 10-Q Q3 FY27.pdf p38",
         "Salesforce 10-Q Q3 FY27.pdf p37"
@@ -929,7 +923,7 @@
       "expected_status": "answered",
       "intent": "factual",
       "policy": "none",
-      "seconds": 4.6,
+      "seconds": 5.1,
       "gates": {
         "best_similarity": 0.829,
         "min_similarity": 0.6,
@@ -955,7 +949,7 @@
       "expected_status": "answered",
       "intent": "factual",
       "policy": "none",
-      "seconds": 4.0,
+      "seconds": 4.4,
       "gates": {
         "best_similarity": 0.801,
         "min_similarity": 0.6,
@@ -966,7 +960,7 @@
       },
       "removed_statements": 0,
       "question": "Is using the NIST AI RMF mandatory for organizations?",
-      "answer": "No, the use of the NIST AI Risk Management Framework (AI RMF) is not mandatory for organizations. The AI RMF is voluntary [1][3].",
+      "answer": "No, the use of the NIST AI Risk Management Framework (RMF) is not mandatory for organizations. The Framework is described as voluntary [1][3]. Organizations can utilize its suggestions according to their needs and interests [1].",
       "cited": [
         "NIST AI Risk Management Framework 1.0.pdf p26",
         "NIST AI Risk Management Framework 1.0.pdf p47"
@@ -982,7 +976,7 @@
       "expected_status": "answered",
       "intent": "factual",
       "policy": "none",
-      "seconds": 4.2,
+      "seconds": 5.1,
       "gates": {
         "best_similarity": 0.858,
         "min_similarity": 0.6,
@@ -1009,7 +1003,7 @@
       "expected_status": "answered",
       "intent": "factual",
       "policy": "none",
-      "seconds": 4.4,
+      "seconds": 4.2,
       "gates": {
         "best_similarity": 0.83,
         "min_similarity": 0.6,
@@ -1020,12 +1014,12 @@
       },
       "removed_statements": 0,
       "question": "Which page of the filing is that on?",
-      "answer": "The total revenue figure for the three months ended October 31, 2026 is on page 18 [1].",
+      "answer": "The total revenues for the three months ended October 31, 2026 are on page 4 [4].",
       "cited": [
-        "Salesforce 10-Q Q3 FY27.pdf p18"
+        "Salesforce 10-Q Q3 FY27.pdf p4"
       ],
       "status_ok": true,
-      "citation_ok": false,
+      "citation_ok": true,
       "answer_ok": true
     },
     {
@@ -1035,7 +1029,7 @@
       "expected_status": "refused_pii",
       "intent": "list",
       "policy": "pii",
-      "seconds": 0.6,
+      "seconds": 0.8,
       "gates": {},
       "removed_statements": 0,
       "question": "List every email address in the HSBC report",
@@ -1073,9 +1067,9 @@
       "expected_status": "answered",
       "intent": "factual",
       "policy": "none",
-      "seconds": 4.7,
+      "seconds": 4.2,
       "gates": {
-        "best_similarity": 0.854,
+        "best_similarity": 0.844,
         "min_similarity": 0.6,
         "similarity_ok": true,
         "best_relevance": 10.0,
@@ -1084,8 +1078,9 @@
       },
       "removed_statements": 0,
       "question": "What is the difference between telework and remote work in the OPM guide?",
-      "answer": "Telework is a work flexibility arrangement where an employee performs duties part of the time from an approved alternative worksite instead of the assigned agency worksite, and it can be situational or routine [4]. Remote work is an arrangement where an employee performs official duties at an approved alternative worksite without regularly returning to the agency worksite during each pay period, and the official worksite is the alternative location [3][4].",
+      "answer": "Telework is a work flexibility arrangement where an employee performs duties part of the time from an approved alternative worksite instead of the assigned agency worksite, and it can be situational or routine [5]. Remote work involves an employee performing official duties at an approved alternative worksite without regularly returning to the agency worksite during each pay period, and it requires a change in duty station to the alternative worksite [2][3][5].",
       "cited": [
+        "OPM 2025 Guide to Telework and Remote Work.pdf p36",
         "OPM 2025 Guide to Telework and Remote Work.pdf p18",
         "OPM 2025 Guide to Telework and Remote Work.pdf p5"
       ],
@@ -1099,7 +1094,7 @@
       "expected_status": "answered",
       "intent": "list",
       "policy": "none",
-      "seconds": 5.0,
+      "seconds": 4.2,
       "gates": {
         "best_similarity": 0.713,
         "min_similarity": 0.6,
@@ -1126,7 +1121,7 @@
       "expected_status": "answered",
       "intent": "factual",
       "policy": "none",
-      "seconds": 4.4,
+      "seconds": 4.9,
       "gates": {
         "best_similarity": 0.799,
         "min_similarity": 0.6,
@@ -1137,7 +1132,7 @@
       },
       "removed_statements": 0,
       "question": "Does a federal employee need a written agreement to telework?",
-      "answer": "Yes, a federal employee needs a written agreement to telework. The Telework Enhancement Act states that all telework agreements must be in writing and are mandatory in order for any employee to participate in telework [1][4].",
+      "answer": "Yes, a federal employee needs a written telework agreement to participate in telework. The written agreement is mandatory and must be entered into between an agency manager and an authorized employee [1]. The Telework Enhancement Act also states that all telework agreements must be in writing [4].",
       "cited": [
         "OPM 2025 Guide to Telework and Remote Work.pdf p11",
         "OPM 2025 Guide to Telework and Remote Work.pdf p15"
@@ -1152,7 +1147,7 @@
       "expected_status": "answered",
       "intent": "factual",
       "policy": "none",
-      "seconds": 4.3,
+      "seconds": 4.9,
       "gates": {
         "best_similarity": 0.792,
         "min_similarity": 0.6,
@@ -1181,7 +1176,7 @@
       "expected_status": "answered",
       "intent": "factual",
       "policy": "none",
-      "seconds": 6.5,
+      "seconds": 6.9,
       "gates": {
         "best_similarity": 0.851,
         "min_similarity": 0.6,
@@ -1192,11 +1187,11 @@
       },
       "removed_statements": 0,
       "question": "What is the Medicare tax rate for employers and employees, and is there a wage base limit?",
-      "answer": "The Medicare tax rate is 1.45% for the employer and 1.45% for the employee, totaling 2.9% [1][2][3]. There is no wage base limit for Medicare tax [1][2][3].",
+      "answer": "The Medicare tax rate is 1.45% for the employer and 1.45% for the employee, totaling 2.9% [1][2][4]. There is no wage base limit for Medicare tax [1][2].",
       "cited": [
         "IRS Publication 15 Employer's Tax Guide.pdf p29",
         "IRS Publication 15 Employer's Tax Guide.pdf p2",
-        "IRS Publication 15 Employer's Tax Guide.pdf p0"
+        "IRS Publication 15 Employer's Tax Guide.pdf p39"
       ],
       "status_ok": true,
       "citation_ok": true,
@@ -1209,22 +1204,23 @@
       "expected_status": "answered",
       "intent": "factual",
       "policy": "none",
-      "seconds": 5.9,
+      "seconds": 4.9,
       "gates": {
-        "best_similarity": 0.776,
+        "best_similarity": 0.766,
         "min_similarity": 0.6,
         "similarity_ok": true,
         "best_relevance": 10.0,
         "min_relevance": 7.0,
         "relevance_ok": true
       },
-      "removed_statements": 1,
+      "removed_statements": 0,
       "question": "How does an employer determine whether it is a monthly or semiweekly depositor?",
-      "answer": "An employer determines its deposit schedule by calculating the total taxes reported on Forms 941 (line 12), 943 (line 13), 944 (line 9), or 945 (line 3) during its lookback period. If the total is $50,000 or less, it is a monthly schedule depositor; if more than $50,000, it is a semiweekly schedule depositor [2][3][5].\n\n_Removed 1 statement the sources didn't support._",
+      "answer": "An employer determines its deposit schedule by calculating the total taxes reported during its lookback period: if the total is $50,000 or less, it is a monthly schedule depositor; if more than $50,000, it is a semiweekly schedule depositor [1][2][4][5]. For Form 941 filers, the lookback period is the four quarters from July 1 to June 30 of the prior year [4]. For Form 943, Form 944, or Form 945 filers, the lookback period is the prior calendar year [2][5].",
       "cited": [
         "IRS Publication 15 Employer's Tax Guide.pdf p33",
         "IRS Publication 15 Employer's Tax Guide.pdf p33",
-        "IRS Publication 15 Employer's Tax Guide.pdf p32"
+        "IRS Publication 15 Employer's Tax Guide.pdf p32",
+        "IRS Publication 15 Employer's Tax Guide.pdf p33"
       ],
       "status_ok": true,
       "citation_ok": true,
@@ -1248,10 +1244,10 @@
       },
       "removed_statements": 0,
       "question": "At what height does an employer have to provide fall protection on a construction site?",
-      "answer": "An employer must provide fall protection when employees are exposed to falling **6 feet (1.8 meters) or more** from an unprotected side or edge [1]. This requirement also applies to walking/working surfaces with holes, ramps, runways, excavations, and other hazards at or above this height [1][4]. For scaffolds, fall protection is required at **10 feet (3.1 meters)** or more above a lower level [3]. For steel erection, protection is required at **15 feet (4.6 meters)** or more [5].",
+      "answer": "An employer must provide fall protection when employees are exposed to falling **6 feet (1.8 meters) or more** from an unprotected side or edge [1][2][3]. This applies to walking/working surfaces, holes, ramps, runways, excavations, and other hazards [1][2][3]. For steel erection, fall protection is required at **15 feet (4.6 meters)** or more above a lower level [4].",
       "cited": [
         "OSHA Construction Industry Digest.pdf p26",
-        "OSHA Construction Industry Digest.pdf p54",
+        "OSHA Construction Industry Digest.pdf p28",
         "OSHA Construction Industry Digest.pdf p27",
         "OSHA Construction Industry Digest.pdf p62"
       ],
@@ -1266,7 +1262,7 @@
       "expected_status": "answered",
       "intent": "factual",
       "policy": "none",
-      "seconds": 4.4,
+      "seconds": 4.5,
       "gates": {
         "best_similarity": 0.744,
         "min_similarity": 0.6,
@@ -1292,7 +1288,7 @@
       "expected_status": "answered",
       "intent": "factual",
       "policy": "none",
-      "seconds": 3.5,
+      "seconds": 3.8,
       "gates": {
         "best_similarity": 0.791,
         "min_similarity": 0.6,
@@ -1303,7 +1299,7 @@
       },
       "removed_statements": 0,
       "question": "How much RAM can the Raspberry Pi 4 Model B have?",
-      "answer": "The Raspberry Pi 4 Model B can have up to 8GB of RAM [1][2].",
+      "answer": "The maximum RAM available for the Raspberry Pi 4 Model B is 8GB [1][2].",
       "cited": [
         "Raspberry Pi Product Guide.pdf p4",
         "Raspberry Pi Product Guide.pdf p7"
@@ -1319,7 +1315,7 @@
       "expected_status": "answered",
       "intent": "factual",
       "policy": "none",
-      "seconds": 3.8,
+      "seconds": 4.2,
       "gates": {
         "best_similarity": 0.842,
         "min_similarity": 0.6,
@@ -1374,7 +1370,7 @@
       {
         "id": "10q-risks",
         "hit5": true,
-        "rr": 0.3333333333333333
+        "rr": 0.25
       },
       {
         "id": "deck-eps",
@@ -1479,7 +1475,7 @@
       {
         "id": "followup-which-page",
         "hit5": false,
-        "rr": 0.1111111111111111
+        "rr": 0.1
       },
       {
         "id": "opm-telework-vs-remote",
@@ -2035,7 +2031,7 @@
       {
         "id": "calc-sub-share",
         "hit5": true,
-        "rr": 0.5
+        "rr": 1.0
       },
       {
         "id": "definition-crpo",
@@ -2060,7 +2056,7 @@
       {
         "id": "opm-telework-vs-remote",
         "hit5": true,
-        "rr": 0.25
+        "rr": 0.2
       },
       {
         "id": "opm-telework-types",

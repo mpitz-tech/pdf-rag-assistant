@@ -14,9 +14,9 @@ Measured on 14 PDFs of nine different types (bank outlooks, a 116-page SEC filin
 |---|---|---|
 | Correct outcome (answer, refuse or small talk) | 50 of 52 (96%) | 16 of 16 (100%) |
 | Answers that contain the expected fact | 21 of 23 (91%) | 12 of 12 (100%) |
-| Answers that cite an expected page | 35 of 36 (97%) | 12 of 12 (100%) |
+| Answers that cite an expected page | 36 of 36 (100%) | 12 of 12 (100%) |
 | Unanswerable questions refused | 5 of 5 (100%) | 3 of 3 (100%) |
-| Median time per answer | 4.6 s | 4.55 s |
+| Median time per answer | 4.75 s | 4.95 s |
 
 The main set was used to tune the system, so treat it as a best case. The held-out set was written after tuning and nothing was changed in response to it. Details, caveats and failures are in [Evaluation](#evaluation).
 
@@ -63,9 +63,27 @@ python scripts/ingest_folder.py data/docs
 
 The other seven (bank outlooks and the Salesforce 10-Q) are copyrighted, so they aren't redistributed here. [docs/sample-documents.md](docs/sample-documents.md) lists where each one comes from. Ingesting all 14 takes about two minutes.
 
-**Tests.** `pytest` runs 33 tests in under a second with no network or key needed.
+**Tests.** `pytest` runs 35 tests in under a second with no network or key needed.
 
 **Reproducing the evaluation exactly.** The numbers below were produced on Python 3.12 with the versions in `requirements.lock` (`pip install -r requirements.lock`). Older versions of pypdf split text slightly differently, which moves a few passage boundaries.
+
+### Using your own documents
+
+Nothing is tuned to the sample set, so upload whatever you like. What to expect:
+
+| | |
+|---|---|
+| File type | PDF only, up to 50 MB each. Several files can go in one upload |
+| Scanned or image-only PDFs | Supported. Pages without a text layer are read with Mistral OCR automatically |
+| Languages | Ask in any language Mistral supports. A German document answered German and English questions in testing |
+| Speed | A few seconds for a short file. A 492-page document took about a minute. The upload request stays open until it finishes |
+| Password-protected, corrupt or truncated files | Rejected with the reason. Other files in the same upload still go through |
+| Identifiers | Codes such as `IR-4`, `W-4` or `10-Q` are matched exactly by the keyword search |
+| Re-uploading | A file with identical contents is skipped. Use the remove button to replace a document |
+
+To check this, I ran a separate test with documents the system had never seen and that were not used for any tuning: a 492-page security standard (NIST SP 800-53), a tax form (IRS W-4), the German constitution, a research paper, and a six-page document converted to images only. All five ingested from a fresh clone. Of 13 questions, 12 were answered correctly or correctly refused on the first try. The miss was "What is control IR-4 about?": the keyword search split `IR-4` into `ir` and `4`, and `4` matched nearly every page. The tokenizer now keeps identifiers whole, and that question and two similar ones pass.
+
+The weak spots are the ones listed under [Known failures](#known-failures): figures from wide multi-column tables, and information that only exists inside charts or images.
 
 ### API
 
@@ -194,7 +212,7 @@ One Mistral call returns five things as JSON: the intent, a search query, sub-qu
 
 The brief asks how the two should be combined. The system uses reciprocal rank fusion, then a re-ranker, and the evaluation supports that choice.
 
-**Keyword search** is a BM25 implementation in [app/search.py](app/search.py) (k1 = 1.5, b = 0.75), about 80 lines. The tokenizer keeps figures like `11.6` and `184,500` whole, because in business documents the number is often the best search term.
+**Keyword search** is a BM25 implementation in [app/search.py](app/search.py) (k1 = 1.5, b = 0.75), about 90 lines. The tokenizer keeps figures like `11.6` and `184,500` whole, and identifiers like `IR-4` or `10-Q`, because in business documents the number or code is often the best search term.
 
 **Semantic search** embeds the query and takes the cosine similarity against every stored vector. At this size (about a thousand passages) an exact scan takes a few milliseconds, so no approximate index is needed.
 
@@ -204,10 +222,10 @@ How each strategy performs on the questions with a known answer location:
 
 | Strategy | Expected page in the top 5 | MRR@10 |
 |---|---|---|
-| Keyword only (BM25) | 33 of 38 (87%) | 0.679 |
+| Keyword only (BM25) | 33 of 38 (87%) | 0.677 |
 | Semantic only | 35 of 38 (92%) | 0.722 |
 | Hybrid (rank fusion) | 34 of 38 (89%) | 0.805 |
-| Hybrid + re-rank | 37 of 38 (97%) | 0.885 |
+| Hybrid + re-rank | 37 of 38 (97%) | 0.896 |
 
 What I take from this:
 
@@ -294,7 +312,7 @@ I built the panel because the hard part of a system like this is knowing why it 
 
 The main set has 52 questions: single facts from every document type, table cells, lists, comparisons across documents, summaries, follow-ups, a typo-ridden question, a Spanish question, a calculation, a yes/no question whose answer is "no", a false premise, a prompt injection, near-miss questions the documents don't answer, small talk, and policy cases.
 
-The held-out set has 16 questions written after tuning was finished. Nothing was changed in response to it. It was run twice, before and after the last fixes (which came from the main set), and scored 16 of 16 both times.
+The held-out set has 16 questions written after tuning was finished. Nothing was changed in response to it. It was run three times as later fixes landed (those came from the main set and from the unseen-document test), and scored 16 of 16 each time.
 
 ### Results
 
@@ -304,18 +322,18 @@ The held-out set has 16 questions written after tuning was finished. Nothing was
 | Answerable questions answered | 36 of 38 (95%) | 12 of 12 (100%) |
 | Unanswerable questions refused | 5 of 5 (100%) | 3 of 3 (100%) |
 | Answers containing the expected fact | 21 of 23 (91%) | 12 of 12 (100%) |
-| Answers citing an expected page | 35 of 36 (97%) | 12 of 12 (100%) |
+| Answers citing an expected page | 36 of 36 (100%) | 12 of 12 (100%) |
 | List or table format detected | 6 of 7 (86%) | n/a |
 | Policy case detected | 3 of 3 (100%) | 1 of 1 (100%) |
-| Median seconds per answer | 4.6 | 4.55 |
+| Median seconds per answer | 4.75 | 4.95 |
 
-**Run-to-run variation.** The models aren't perfectly repeatable even at temperature 0, so I ran the main set three times. The outcome counts were the same each time; one citation and, in earlier sessions, a few borderline questions moved between runs.
+**Run-to-run variation.** The models aren't perfectly repeatable even at temperature 0, so I ran the main set three times. The outcome counts were the same each time. One citation and one fact check moved between runs, and in earlier sessions a few borderline questions did too.
 
 | Run | Correct outcome | Contains expected fact | Cites expected page |
 |---|---|---|---|
-| 1 | 50 of 52 (96%) | 21 of 23 (91%) | 35 of 36 (97%) |
-| 2 | 50 of 52 (96%) | 21 of 23 (91%) | 36 of 36 (100%) |
-| 3 | 50 of 52 (96%) | 21 of 23 (91%) | 36 of 36 (100%) |
+| 1 | 50 of 52 (96%) | 21 of 23 (91%) | 36 of 36 (100%) |
+| 2 | 50 of 52 (96%) | 21 of 23 (91%) | 35 of 36 (97%) |
+| 3 | 50 of 52 (96%) | 22 of 23 (96%) | 36 of 36 (100%) |
 
 ### What to keep in mind when reading these numbers
 
@@ -337,6 +355,7 @@ The evaluation paid for itself. Each of these was found by a failing question:
 | Questions about a whole document had no passage to retrieve | Document overviews at upload |
 | Two-part questions were refused when half was missing | The model answers what it can and states the gap |
 | The evidence check removed list introductions such as "The two types are:" | Lead-in lines are not treated as claims |
+| On unseen documents, a question about control `IR-4` failed because the identifier was split into `ir` and `4` | The keyword tokenizer keeps hyphenated identifiers whole |
 | The evidence check, on the small model, removed true sentences and honest "the documents don't say" statements | The check moved to the medium model, with explicit rules for gap statements and rounded figures |
 
 ### Reading every answer
@@ -424,6 +443,6 @@ app/
   static/index.html  Chat page
 eval/                Question sets, evaluation script, results
 scripts/             Download sample documents, ingest a folder
-tests/               33 unit and API tests
+tests/               35 unit and API tests
 docs/                Sample document list, screenshots
 ```
