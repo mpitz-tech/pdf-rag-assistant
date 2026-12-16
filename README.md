@@ -50,7 +50,7 @@ cp .env.example .env          # then put your key in .env
 uvicorn app.main:app
 ```
 
-Open http://127.0.0.1:8000, upload one or more PDFs in the sidebar and ask a question. Interactive API docs are at http://127.0.0.1:8000/docs.
+With the server running, open `http://127.0.0.1:8000` in your browser, upload one or more PDFs in the sidebar and ask a question. Interactive API docs are at `http://127.0.0.1:8000/docs`. Both addresses are on your own machine, so they only work while the server is running there.
 
 A note on the key: the key supplied with the assignment was rejected by Mistral ("Invalid API Key", HTTP 401) when I tested it, so I built and tested with my own key. The app reads whichever key is in `.env`.
 
